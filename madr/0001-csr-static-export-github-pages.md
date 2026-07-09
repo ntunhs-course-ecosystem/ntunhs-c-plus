@@ -118,8 +118,8 @@ const nextConfig = {
 ### 實作待辦
 
 - [ ] `next.config.ts`：`output: 'export'`、`images.unoptimized`
-- [ ] `lib/filter-catalog.ts`（grade 1–7、dayNum 1–7、period 1–14）
-- [ ] `lib/course-api.ts`（facets + search client）
+- [x] `lib/filter-catalog.ts`（grade 1–7、dayNum 1–7、period 1–14）
+- [x] `lib/course-api.ts`（facets + search client）
 - [ ] `"use client"` 搜尋頁元件（含 Semester Resolution C+B）
 - [ ] `NEXT_PUBLIC_COURSE_API_BASE` 環境變數
 - [ ] GitHub Actions deploy workflow
