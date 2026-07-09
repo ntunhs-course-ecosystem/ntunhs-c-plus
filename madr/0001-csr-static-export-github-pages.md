@@ -30,9 +30,9 @@ Next.js App Router 預設為 RSC + SSR；GitHub Pages 不支援 server-side rend
 
 ```typescript
 const nextConfig = {
-  output: 'export',
-  // GitHub Pages project site 時需 basePath / assetPrefix（依 repo 名稱設定）
-  images: { unoptimized: true },
+	output: 'export',
+	// GitHub Pages project site 時需 basePath / assetPrefix（依 repo 名稱設定）
+	images: { unoptimized: true },
 };
 ```
 
@@ -40,12 +40,12 @@ const nextConfig = {
 
 ### 2. CSR-first 分層
 
-| 層 | 策略 |
-|----|------|
-| `app/layout.tsx` | Server Component（僅 metadata、字體、全域 CSS）；build 時預渲染 shell |
-| 搜尋頁 / 主要互動 | `"use client"` — 全部 client-side data fetching |
-| 資料取得 | browser `fetch` 至 course-crawler Worker URL（環境變數 `NEXT_PUBLIC_COURSE_API_BASE`） |
-| URL 狀態 | `useSearchParams` 同步篩選條件 |
+| 層                | 策略                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| `app/layout.tsx`  | Server Component（僅 metadata、字體、全域 CSS）；build 時預渲染 shell                  |
+| 搜尋頁 / 主要互動 | `"use client"` — 全部 client-side data fetching                                        |
+| 資料取得          | browser `fetch` 至 course-crawler Worker URL（環境變數 `NEXT_PUBLIC_COURSE_API_BASE`） |
+| URL 狀態          | `useSearchParams` 同步篩選條件                                                         |
 
 **不做**：RSC 預取 search/facets 結果、Next.js API Routes、Server Actions 取課程資料。
 
@@ -72,11 +72,11 @@ const nextConfig = {
 
 `lib/filter-catalog.ts` 冷維度固定值域（字串/數字型別對齊 search API）：
 
-| 維度 | 值域 | 備註 |
-|------|------|------|
-| `grade` | `"1"`–`"7"` | 含大學部與研究所／博班 |
-| `dayNum` | `1`–`7` | 對齊 crawler `dayNumMapping`（週一–週日） |
-| `periodFrom` / `periodTo` | `1`–`14` | 節次查詢區間上下界；共用同一 period 列表 |
+| 維度                      | 值域        | 備註                                      |
+| ------------------------- | ----------- | ----------------------------------------- |
+| `grade`                   | `"1"`–`"7"` | 含大學部與研究所／博班                    |
+| `dayNum`                  | `1`–`7`     | 對齊 crawler `dayNumMapping`（週一–週日） |
+| `periodFrom` / `periodTo` | `1`–`14`    | 節次查詢區間上下界；共用同一 period 列表  |
 
 節次篩選語意見 `course-crawler` ADR-0005（**overlap**，非課程欄位精確比對）：
 

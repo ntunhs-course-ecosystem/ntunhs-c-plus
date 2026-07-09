@@ -6,11 +6,11 @@
 
 前端 bundle 的 Cold Dimension 靜態定義，路徑 `lib/filter-catalog.ts`。含年級、星期、節次等固定值域；頁面載入時直接 import，不需額外 request。
 
-| 維度 | 值域 |
-|------|------|
-| `grade` | `"1"`–`"7"` |
-| `dayNum` | `1`–`7`（週一–週日） |
-| `periodFrom` / `periodTo` | `1`–`14` |
+| 維度                      | 值域                 |
+| ------------------------- | -------------------- |
+| `grade`                   | `"1"`–`"7"`          |
+| `dayNum`                  | `1`–`7`（週一–週日） |
+| `periodFrom` / `periodTo` | `1`–`14`             |
 
 節次為查詢區間（overlap），非課程 `startPeriod`/`endPeriod` 欄位精確比對。見 ADR-0001 §5、`course-crawler` ADR-0005。
 

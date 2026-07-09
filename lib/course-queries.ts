@@ -1,10 +1,6 @@
 'use client';
 
-import {
-	useQuery,
-	type UseQueryOptions,
-	type UseQueryResult,
-} from '@tanstack/react-query';
+import { useQuery, type UseQueryOptions, type UseQueryResult } from '@tanstack/react-query';
 
 import {
 	courseQueryKeys,
@@ -22,9 +18,7 @@ const FACETS_QUERY_OPTIONS = {
 	refetchOnMount: 'always' as const,
 };
 
-export function useFacetsQuery(
-	options?: Omit<UseQueryOptions<FacetsResponse>, 'queryKey' | 'queryFn'>,
-): UseQueryResult<FacetsResponse> {
+export function useFacetsQuery(options?: Omit<UseQueryOptions<FacetsResponse>, 'queryKey' | 'queryFn'>): UseQueryResult<FacetsResponse> {
 	return useQuery({
 		queryKey: courseQueryKeys.facets(),
 		queryFn: fetchFacets,
@@ -35,10 +29,7 @@ export function useFacetsQuery(
 
 export function useCourseSearchQuery(
 	params: CourseSearchParams,
-	options?: Omit<
-		UseQueryOptions<CourseSearchResponse>,
-		'queryKey' | 'queryFn'
-	>,
+	options?: Omit<UseQueryOptions<CourseSearchResponse>, 'queryKey' | 'queryFn'>,
 ): UseQueryResult<CourseSearchResponse> {
 	return useQuery({
 		queryKey: courseQueryKeys.search(params),

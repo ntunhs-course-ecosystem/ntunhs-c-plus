@@ -83,10 +83,7 @@ export function getCourseApiBase(): string {
 }
 
 /** 對齊 ADR-0005：缺省邊界補齊與倒序 swap */
-export function normalizePeriodRange(
-	periodFrom?: number,
-	periodTo?: number,
-): Pick<CourseSearchParams, 'periodFrom' | 'periodTo'> {
+export function normalizePeriodRange(periodFrom?: number, periodTo?: number): Pick<CourseSearchParams, 'periodFrom' | 'periodTo'> {
 	if (periodFrom === undefined && periodTo === undefined) {
 		return {};
 	}
@@ -101,11 +98,7 @@ export function normalizePeriodRange(
 	return { periodFrom: from, periodTo: to };
 }
 
-function appendMultiValue(
-	searchParams: URLSearchParams,
-	key: string,
-	values: Array<string | number> | undefined,
-): void {
+function appendMultiValue(searchParams: URLSearchParams, key: string, values: Array<string | number> | undefined): void {
 	if (!values || values.length === 0) {
 		return;
 	}
@@ -148,10 +141,7 @@ export function buildCourseSearchQuery(params: CourseSearchParams): string {
 
 async function parseJsonResponse<T>(response: Response): Promise<T> {
 	if (!response.ok) {
-		throw new CourseApiError(
-			`Course API 請求失敗：${response.status} ${response.statusText}`,
-			response.status,
-		);
+		throw new CourseApiError(`Course API 請求失敗：${response.status} ${response.statusText}`, response.status);
 	}
 
 	return (await response.json()) as T;
@@ -162,9 +152,7 @@ export async function fetchFacets(): Promise<FacetsResponse> {
 	return parseJsonResponse<FacetsResponse>(response);
 }
 
-export async function fetchCourses(
-	params: CourseSearchParams,
-): Promise<CourseSearchResponse> {
+export async function fetchCourses(params: CourseSearchParams): Promise<CourseSearchResponse> {
 	const query = buildCourseSearchQuery(params);
 	const suffix = query ? `?${query}` : '';
 	const response = await fetch(`${getCourseApiBase()}/api/v1/search${suffix}`);
@@ -174,6 +162,5 @@ export async function fetchCourses(
 export const courseQueryKeys = {
 	all: ['courses'] as const,
 	facets: () => [...courseQueryKeys.all, 'facets'] as const,
-	search: (params: CourseSearchParams) =>
-		[...courseQueryKeys.all, 'search', params] as const,
+	search: (params: CourseSearchParams) => [...courseQueryKeys.all, 'search', params] as const,
 };
