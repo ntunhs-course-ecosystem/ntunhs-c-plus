@@ -38,7 +38,7 @@ export function DraftSchedulePane({ className }: DraftSchedulePaneProps) {
 						</div>
 					))}
 				</div>
-				<p className="text-center text-xs text-muted-foreground">週課表 grid placeholder</p>
+				<p className="text-center text-xs text-muted-foreground">週課表格線佔位</p>
 			</div>
 		</section>
 	);

@@ -1,5 +1,3 @@
-'use client';
-
 import { SiteHeader } from '@/components/layout/site-header';
 import { DraftSchedulePane } from '@/components/search/draft-schedule-pane';
 import { SearchBlock } from '@/components/search/search-block';

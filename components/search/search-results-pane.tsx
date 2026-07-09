@@ -22,7 +22,7 @@ export function SearchResultsPane({ className }: SearchResultsPaneProps) {
 						aria-hidden
 					/>
 				))}
-				<p className="mt-auto text-center text-xs text-muted-foreground">課程列表 placeholder</p>
+				<p className="mt-auto text-center text-xs text-muted-foreground">課程列表佔位</p>
 			</div>
 		</section>
 	);
