@@ -24,7 +24,24 @@ Next.js `output: 'export'` 建置產物，部署至 GitHub Pages。無 Node serv
 
 ## Course Search Page（課程搜尋頁）
 
-以 `"use client"` 實作的 CSR 頁面。Filter Catalog 提供冷維度選項；Facets API 提供熱維度；Search API 提供結果。篩選狀態同步至 URL search params 以支援分享連結。
+以 `"use client"` 實作的 CSR 頁面，路由為首頁 `app/page.tsx`。Filter Catalog 提供冷維度選項；Facets API 提供熱維度；Search API 提供結果。篩選狀態同步至 URL search params 以支援分享連結。
+
+版面四區（見 ADR-0002）：
+
+| 區塊 | 說明 |
+|------|------|
+| **Site Header** | Sticky；僅 Logo + 站名 |
+| **Search Block** | 全部篩選；可摺疊，預設摺疊 |
+| **Search Results** | 搜尋結果列表（desktop 左 30%） |
+| **Draft Class Schedule** | 預排課表（desktop 右 70%） |
+
+`< md` 時三區垂直堆疊。僅 header sticky；pane 間可拖曳調整寬度為後續功能，骨架用固定 30/70。
+
+## Draft Class Schedule（預排課表）
+
+使用者從 Search Results 加入課程的**選課規劃草稿**，以週課表格呈現時間格與衝突檢查。與 Search API 回傳的單次查詢結果不同：課表是跨多次搜尋累積的使用者工作區。
+
+持久化暫定 `localStorage`（依學期分 key）；帳號同步留待後續 ADR。骨架階段僅右欄 placeholder。
 
 ## Semester Resolution（學期解析）
 
