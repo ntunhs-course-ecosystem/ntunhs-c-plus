@@ -82,9 +82,9 @@ ADR-0001 已定 CSR-first、篩選資料來源與 Semester Resolution；尚未�
 
 ### 實作待辦（骨架）
 
-- [ ] `SiteHeader` — sticky
-- [ ] `SearchBlock` — collapsible，預設摺疊
-- [ ] `SearchResultsPane` — 左 30% placeholder
-- [ ] `DraftSchedulePane` — 右 70% placeholder
-- [ ] `SearchPage` — 組裝 + mobile 垂直堆疊
-- [ ] `app/page.tsx` — 掛載 SearchPage
+- [x] `SiteHeader` — sticky
+- [x] `SearchBlock` — collapsible，預設摺疊
+- [x] `SearchResultsPane` — 左 30% placeholder
+- [x] `DraftSchedulePane` — 右 70% placeholder
+- [x] `SearchPage` — 組裝 + mobile 垂直堆疊
+- [x] `app/page.tsx` — 掛載 SearchPage
