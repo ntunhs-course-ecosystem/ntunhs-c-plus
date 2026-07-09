@@ -12,18 +12,35 @@ import {
 } from '@/lib/course-api';
 
 /** ADR-0001：facets 不做 client cache，每次 mount 重新 fetch */
-const FACETS_QUERY_OPTIONS = {
+const FACETS_NO_CLIENT_CACHE_OPTIONS = {
 	staleTime: 0,
 	gcTime: 0,
 	refetchOnMount: 'always' as const,
-};
+} as const;
 
-export function useFacetsQuery(options?: Omit<UseQueryOptions<FacetsResponse>, 'queryKey' | 'queryFn'>): UseQueryResult<FacetsResponse> {
+type FacetsQueryCacheOptionKey =
+	| 'staleTime'
+	| 'gcTime'
+	| 'refetchOnMount'
+	| 'refetchOnWindowFocus'
+	| 'refetchOnReconnect'
+	| 'initialData'
+	| 'initialDataUpdatedAt'
+	| 'placeholderData';
+
+export type UseFacetsQueryOptions = Omit<
+	UseQueryOptions<FacetsResponse>,
+	'queryKey' | 'queryFn' | FacetsQueryCacheOptionKey
+>;
+
+export function useFacetsQuery(
+	options?: UseFacetsQueryOptions,
+): UseQueryResult<FacetsResponse> {
 	return useQuery({
+		...options,
 		queryKey: courseQueryKeys.facets(),
 		queryFn: fetchFacets,
-		...FACETS_QUERY_OPTIONS,
-		...options,
+		...FACETS_NO_CLIENT_CACHE_OPTIONS,
 	});
 }
 
