@@ -117,7 +117,7 @@ const nextConfig = {
 
 ### 實作待辦
 
-- [ ] `next.config.ts`：`output: 'export'`、`images.unoptimized`
+- [x] `next.config.ts`：`output: 'export'`、`images.unoptimized`
 - [x] `lib/filter-catalog.ts`（grade 1–7、dayNum 1–7、period 1–14）
 - [x] `lib/course-api.ts`（facets + search client）
 - [ ] `"use client"` 搜尋頁元件（含 Semester Resolution C+B）；版面見 ADR-0002

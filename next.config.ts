@@ -1,8 +1,12 @@
 import type { NextConfig } from 'next';
 
+/** GitHub Pages project site：ntunhs-course-ecosystem.github.io/ntunhs-c-plus */
+const basePath = '/ntunhs-c-plus';
+
 const nextConfig: NextConfig = {
 	output: 'export',
-	// GitHub Pages project site 時需 basePath / assetPrefix（依 repo 名稱設定）
+	basePath,
+	assetPrefix: basePath,
 	images: { unoptimized: true },
 };
 
