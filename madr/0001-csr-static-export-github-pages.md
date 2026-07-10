@@ -123,4 +123,4 @@ const nextConfig = {
 - [ ] `"use client"` 搜尋頁元件（含 Semester Resolution C+B）；版面見 ADR-0002
 - [ ] `NEXT_PUBLIC_COURSE_API_BASE` 環境變數
 - [ ] GitHub Actions deploy workflow
-- [ ] course-crawler Worker CORS 設定
+- [x] course-crawler Worker CORS 設定（`course-crawler/browser-worker/src/lib/public-cors.ts`）
