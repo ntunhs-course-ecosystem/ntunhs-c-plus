@@ -9,13 +9,16 @@ import { useCourseSearchQuery, useFacetsQuery } from '@/lib/course-queries';
 
 export function SearchPage() {
 	const facetsQuery = useFacetsQuery();
+	const facetsReady = !facetsQuery.isLoading && (facetsQuery.isSuccess || facetsQuery.isError);
+
 	const { filters, apiParams, isSemesterReady, setFilters, toggleArrayValue, clearFilters } = useSearchFilters({
 		availableSemesters: facetsQuery.data?.semesters ?? [],
 		availableDepartments: facetsQuery.data?.departments ?? [],
+		facetsReady,
 	});
 
 	const searchQuery = useCourseSearchQuery(apiParams, {
-		enabled: isSemesterReady && apiParams.semester !== undefined,
+		enabled: facetsQuery.isSuccess && isSemesterReady && apiParams.semester !== undefined,
 	});
 
 	return (

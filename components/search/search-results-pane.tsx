@@ -23,7 +23,7 @@ export function SearchResultsPane({ className, courses, isLoading, isError, tota
 			<header className="border-b border-border px-4 py-3">
 				<h2 className="text-sm font-semibold">搜尋結果</h2>
 				<p className="text-xs text-muted-foreground">
-					{isLoading ? '載入中…' : totalHint !== undefined ? `本頁 ${totalHint} 筆` : 'Search Results'}
+					{isLoading ? '載入中…' : totalHint !== undefined ? `本頁 ${totalHint} 筆` : '依篩選條件顯示'}
 				</p>
 			</header>
 			<div className="flex flex-1 flex-col gap-3 p-4">

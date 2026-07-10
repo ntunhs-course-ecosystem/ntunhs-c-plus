@@ -16,6 +16,7 @@ import { readStoredSemester, resolveSemester, writeStoredSemester } from '@/lib/
 type UseSearchFiltersOptions = {
 	availableSemesters?: number[];
 	availableDepartments?: FacetDepartment[];
+	facetsReady?: boolean;
 };
 
 type UseSearchFiltersResult = {
@@ -31,13 +32,13 @@ type UseSearchFiltersResult = {
 };
 
 export function useSearchFilters(options: UseSearchFiltersOptions = {}): UseSearchFiltersResult {
-	const { availableSemesters = [], availableDepartments = [] } = options;
+	const { availableSemesters = [], availableDepartments = [], facetsReady = false } = options;
 	const searchParams = useSearchParams();
 	const router = useRouter();
 	const pathname = usePathname();
 	const semesterResolvedRef = useRef(false);
 	const departmentsSanitizedRef = useRef(false);
-	const [isSemesterReady, setIsSemesterReady] = useState(availableSemesters.length === 0);
+	const [isSemesterReady, setIsSemesterReady] = useState(false);
 
 	const parsedFilters = useMemo(() => parseSearchFilters(searchParams), [searchParams]);
 
@@ -114,15 +115,16 @@ export function useSearchFilters(options: UseSearchFiltersOptions = {}): UseSear
 	}, [filters.semester, replaceFilters]);
 
 	useEffect(() => {
-		if (availableSemesters.length === 0) {
-			return;
-		}
-
-		if (semesterResolvedRef.current) {
+		if (!facetsReady || semesterResolvedRef.current) {
 			return;
 		}
 
 		semesterResolvedRef.current = true;
+
+		if (availableSemesters.length === 0) {
+			setIsSemesterReady(true);
+			return;
+		}
 
 		const urlSemester = parseSearchFilters(searchParams).semester;
 		const resolved = resolveSemester(urlSemester, readStoredSemester(), availableSemesters);
@@ -143,14 +145,10 @@ export function useSearchFilters(options: UseSearchFiltersOptions = {}): UseSear
 		}
 
 		setIsSemesterReady(true);
-	}, [availableSemesters, replaceFilters, searchParams]);
+	}, [availableSemesters, facetsReady, replaceFilters, searchParams]);
 
 	useEffect(() => {
-		if (availableDepartments.length === 0) {
-			return;
-		}
-
-		if (departmentsSanitizedRef.current) {
+		if (!facetsReady || departmentsSanitizedRef.current) {
 			return;
 		}
 
@@ -169,7 +167,7 @@ export function useSearchFilters(options: UseSearchFiltersOptions = {}): UseSear
 			semester: resolveSemester(current.semester, readStoredSemester(), availableSemesters),
 			departmentID: sanitized,
 		});
-	}, [availableDepartments, availableSemesters, replaceFilters, searchParams]);
+	}, [availableDepartments, availableSemesters, facetsReady, replaceFilters, searchParams]);
 
 	const apiParams = useMemo(() => toCourseSearchParams(filters), [filters]);
 

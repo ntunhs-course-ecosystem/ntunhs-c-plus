@@ -1,4 +1,5 @@
 import type { CourseSearchParams, FacetDepartment } from '@/lib/course-api';
+import { normalizePeriodRange } from '@/lib/course-api';
 import { FILTER_CATALOG } from '@/lib/filter-catalog';
 
 export type SearchFilterState = {
@@ -103,14 +104,16 @@ export function buildSearchParams(filters: SearchFilterState): URLSearchParams {
 }
 
 export function toCourseSearchParams(filters: SearchFilterState): CourseSearchParams {
+	const normalizedPeriod = normalizePeriodRange(filters.periodFrom, filters.periodTo);
+
 	return {
 		semester: filters.semester !== undefined ? [filters.semester] : undefined,
 		departmentID: filters.departmentID.length > 0 ? filters.departmentID : undefined,
 		courseType: filters.courseType.length > 0 ? filters.courseType : undefined,
 		grade: filters.grade.length > 0 ? filters.grade : undefined,
 		dayNum: filters.dayNum.length > 0 ? filters.dayNum : undefined,
-		periodFrom: filters.periodFrom,
-		periodTo: filters.periodTo,
+		periodFrom: normalizedPeriod.periodFrom,
+		periodTo: normalizedPeriod.periodTo,
 		courseName: filters.courseName,
 	};
 }
@@ -129,7 +132,8 @@ function findDepartmentLabel(id: string, departments: readonly FacetDepartment[]
 
 export function sanitizeDepartmentIds(departmentIDs: string[], departments: readonly FacetDepartment[]): string[] {
 	if (departments.length === 0) {
-		return departmentIDs;
+		// facets 未載入前不帶入 URL 系所，避免無效 ID 打到 Search API
+		return [];
 	}
 
 	const validIds = new Set(departments.map((item) => item.id));
@@ -160,8 +164,9 @@ export function formatFilterSummary(filters: SearchFilterState, departments: rea
 	}
 
 	if (filters.periodFrom !== undefined || filters.periodTo !== undefined) {
-		const from = filters.periodFrom ?? '1';
-		const to = filters.periodTo ?? '14';
+		const normalized = normalizePeriodRange(filters.periodFrom, filters.periodTo);
+		const from = normalized.periodFrom ?? filters.periodFrom ?? '1';
+		const to = normalized.periodTo ?? filters.periodTo ?? '14';
 		parts.push(`第 ${from}–${to} 節`);
 	}
 
