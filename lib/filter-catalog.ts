@@ -16,6 +16,12 @@ function rangeInclusive(from: number, to: number): number[] {
 }
 
 export const FILTER_CATALOG = {
+	courseTypes: [
+		{ value: '通識必修(通識)', label: '通識必修' },
+		{ value: '通識選修(通識)', label: '通識選修' },
+		{ value: '專業必修(系所)', label: '專業必修' },
+		{ value: '專業選修(系所)', label: '專業選修' },
+	] as const,
 	grades: rangeInclusive(1, 7).map((value) => ({
 		value: String(value),
 		label: `${value} 年級`,
@@ -30,6 +36,7 @@ export const FILTER_CATALOG = {
 	})),
 } as const;
 
+export type CourseTypeValue = (typeof FILTER_CATALOG.courseTypes)[number]['value'];
 export type GradeValue = (typeof FILTER_CATALOG.grades)[number]['value'];
 export type DayNumValue = (typeof FILTER_CATALOG.dayNums)[number]['value'];
 export type PeriodValue = (typeof FILTER_CATALOG.periods)[number]['value'];

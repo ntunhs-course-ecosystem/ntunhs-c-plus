@@ -47,6 +47,7 @@ export type CourseSearchParams = {
 	semester?: number[];
 	departmentID?: string[];
 	department?: string[];
+	courseType?: string[];
 	grade?: string[];
 	dayNum?: number[];
 	periodFrom?: number;
@@ -116,6 +117,7 @@ export function buildCourseSearchQuery(params: CourseSearchParams): string {
 	appendMultiValue(searchParams, 'semester', rest.semester);
 	appendMultiValue(searchParams, 'departmentID', rest.departmentID);
 	appendMultiValue(searchParams, 'department', rest.department);
+	appendMultiValue(searchParams, 'courseType', rest.courseType);
 	appendMultiValue(searchParams, 'grade', rest.grade);
 	appendMultiValue(searchParams, 'dayNum', rest.dayNum);
 
