@@ -46,7 +46,7 @@ export function SearchPage() {
 				>
 					<div className="w-full md:h-full md:w-[30%] md:min-h-0 md:shrink-0 md:overflow-hidden">
 						<SearchResultsPane
-							className="h-full min-h-0"
+							className="h-1/2 min-h-0"
 							courses={searchQuery.data?.data ?? []}
 							isLoading={searchQuery.isLoading || facetsQuery.isLoading || !isSemesterReady}
 							isError={facetsQuery.isError || searchQuery.isError}
