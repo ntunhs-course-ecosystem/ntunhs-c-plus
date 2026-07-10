@@ -16,7 +16,7 @@ Accepted
 
 - 部署目標為 **GitHub Pages**（純靜態 hosting，無 Node runtime）
 - 篩選維度分 Hot/Cold（見 `course-crawler` ADR-0004）
-- 冷維度（年級、星期、節次）bundle 於 `lib/filter-catalog.ts`
+- 冷維度（課別、年級、星期、節次）bundle 於 `lib/filter-catalog.ts`
 - 熱維度（學期、系所）runtime fetch Facets API
 - 搜尋結果 runtime fetch Search API
 
@@ -72,11 +72,12 @@ const nextConfig = {
 
 `lib/filter-catalog.ts` 冷維度固定值域（字串/數字型別對齊 search API）：
 
-| 維度                      | 值域        | 備註                                      |
-| ------------------------- | ----------- | ----------------------------------------- |
-| `grade`                   | `"1"`–`"7"` | 含大學部與研究所／博班                    |
-| `dayNum`                  | `1`–`7`     | 對齊 crawler `dayNumMapping`（週一–週日） |
-| `periodFrom` / `periodTo` | `1`–`14`    | 節次查詢區間上下界；共用同一 period 列表  |
+| 維度                      | 值域                                                                 | 備註                                      |
+| ------------------------- | -------------------------------------------------------------------- | ----------------------------------------- |
+| `courseType`              | `通識必修(通識)`、`通識選修(通識)`、`專業必修(系所)`、`專業選修(系所)` | 對齊 crawler `courses.courseType` 欄位    |
+| `grade`                   | `"1"`–`"7"`                                                          | 含大學部與研究所／博班                    |
+| `dayNum`                  | `1`–`7`                                                              | 對齊 crawler `dayNumMapping`（週一–週日） |
+| `periodFrom` / `periodTo` | `1`–`14`                                                             | 節次查詢區間上下界；共用同一 period 列表  |
 
 節次篩選語意見 `course-crawler` ADR-0005（**overlap**，非課程欄位精確比對）：
 
@@ -118,9 +119,9 @@ const nextConfig = {
 ### 實作待辦
 
 - [x] `next.config.ts`：`output: 'export'`、`images.unoptimized`
-- [x] `lib/filter-catalog.ts`（grade 1–7、dayNum 1–7、period 1–14）
+- [x] `lib/filter-catalog.ts`（courseType 四類、grade 1–7、dayNum 1–7、period 1–14）
 - [x] `lib/course-api.ts`（facets + search client）
-- [ ] `"use client"` 搜尋頁元件（含 Semester Resolution C+B）；版面見 ADR-0002
+- [x] `"use client"` 搜尋頁元件（含 Semester Resolution C+B）；版面見 ADR-0002
 - [x] `NEXT_PUBLIC_COURSE_API_BASE` 環境變數（`lib/course-api.ts`、`/.env.example`）
 - [x] GitHub Actions deploy workflow（`.github/workflows/deploy-github-pages.yml`）
 - [x] course-crawler Worker CORS 設定（`course-crawler/browser-worker/src/lib/public-cors.ts`）
