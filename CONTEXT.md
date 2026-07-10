@@ -42,7 +42,15 @@ Next.js `output: 'export'` 建置產物，部署至 GitHub Pages。無 Node serv
 
 使用者從 Search Results 加入課程的**選課規劃草稿**，以週課表格呈現時間格與衝突檢查。與 Search API 回傳的單次查詢結果不同：課表是跨多次搜尋累積的使用者工作區。
 
-持久化暫定 `localStorage`（依學期分 key）；帳號同步留待後續 ADR。骨架階段僅右欄 placeholder。
+| 屬性 | 值 |
+|------|-----|
+| 節次 | **14** 節（與 Filter Catalog `periodFrom`/`periodTo` 一致） |
+| 格子高度 | 約 **3 行**課名（`min-h-20`） |
+| 捲動 | 課表本體**不捲動**；desktop 時 `SearchPage` 量測課表高度鎖定整列，Search Results 列表以 `absolute inset-0 overflow-y-auto` 獨立捲動（避免長列表撐高整頁） |
+
+共用常數見 `lib/draft-schedule-layout.ts`。
+
+持久化暫定 `localStorage`（依學期分 key）；帳號同步留待後續 ADR。骨架階段右欄為空白 grid placeholder。
 
 ## Semester Resolution（學期解析）
 

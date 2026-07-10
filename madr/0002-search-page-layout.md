@@ -46,7 +46,8 @@ ADR-0001 已定 CSR-first、篩選資料來源與 Semester Resolution；尚未�
 ### 3. 捲動與 sticky
 
 - **僅 Site Header sticky**；Search Block 隨頁面捲動（可摺疊，非 sticky）
-- Search Results 與 Draft Class Schedule：**整頁垂直捲動**，骨架階段不做 pane 內部獨立 scroll
+- **Desktop（`md+`）**：Draft Class Schedule 高度由 **14 節** grid 內容決定、**不獨立捲動**；Search Results 外框與課表 **stretch 同高**，僅結果列表區 `overflow-y-auto`
+- **Mobile（`< md`）**：三區垂直堆疊，維持整頁垂直捲動
 
 ### 4. 寬度與 RWD
 
@@ -60,8 +61,10 @@ ADR-0001 已定 CSR-first、篩選資料來源與 Semester Resolution；尚未�
 ### 5. Draft Class Schedule（預排課表）
 
 - **語意**：選課規劃草稿 — 使用者從搜尋結果加入課程，以週課表格檢視時間安排與衝突
+- **節次**：**14** 節（週一–週日 × 1–14），與 Filter Catalog 一致
+- **格子**：每格 `min-h-20`，約容納 **3 行**課名
 - **持久化（暫定）**：`localStorage`，依學期分 key；**之後可能改為帳號同步**，屬獨立決策，骨架不實作
-- **骨架**：右欄標題 + 空白 grid placeholder
+- **骨架**：右欄標題 + 空白 grid placeholder；常數集中於 `lib/draft-schedule-layout.ts`
 
 ### 6. 路由
 
