@@ -121,6 +121,6 @@ const nextConfig = {
 - [x] `lib/filter-catalog.ts`（grade 1–7、dayNum 1–7、period 1–14）
 - [x] `lib/course-api.ts`（facets + search client）
 - [ ] `"use client"` 搜尋頁元件（含 Semester Resolution C+B）；版面見 ADR-0002
-- [ ] `NEXT_PUBLIC_COURSE_API_BASE` 環境變數
+- [x] `NEXT_PUBLIC_COURSE_API_BASE` 環境變數（`lib/course-api.ts`、`/.env.example`）
 - [ ] GitHub Actions deploy workflow
 - [x] course-crawler Worker CORS 設定（`course-crawler/browser-worker/src/lib/public-cors.ts`）
