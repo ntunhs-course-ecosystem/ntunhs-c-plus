@@ -210,10 +210,20 @@ export function SearchBlock({
 						</div>
 					</div>
 
-					<div className="flex justify-end">
+					<div className="flex gap-2 justify-end">
 						<Button type="button" variant="outline" size="sm" onClick={onClearFilters}>
 							清除篩選
 						</Button>
+						{expanded && <Button
+							type="button"
+							variant="outline"
+							size="sm"
+							aria-expanded={expanded}
+							aria-controls="search-block-panel"
+							onClick={toggleExpanded}
+						>
+							收合
+						</Button>}
 					</div>
 				</div>
 			) : null}
