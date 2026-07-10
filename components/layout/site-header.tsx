@@ -1,4 +1,7 @@
+import Image from 'next/image';
+
 import { cn } from '@/lib/utils';
+import { withBasePath } from '@/lib/site-path';
 
 type SiteHeaderProps = {
 	className?: string;
@@ -13,12 +16,14 @@ export function SiteHeader({ className }: SiteHeaderProps) {
 			)}
 		>
 			<div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 md:px-6">
-				<div
-					aria-hidden
-					className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground"
-				>
-					C+
-				</div>
+				<Image
+					src={withBasePath('/ntunhs-c-plus-logo.webp')}
+					alt="NTUNHS C+"
+					width={32}
+					height={32}
+					className="size-8 shrink-0 rounded-lg object-contain"
+					priority
+				/>
 				<div className="min-w-0">
 					<p className="truncate text-sm font-semibold leading-none">北護課程搜尋</p>
 					<p className="truncate text-xs text-muted-foreground">NTUNHS C+</p>

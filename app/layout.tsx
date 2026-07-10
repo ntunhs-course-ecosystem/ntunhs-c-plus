@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Figtree } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { QueryProvider } from '@/components/providers/query-provider';
+import { withBasePath } from '@/lib/site-path';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -19,6 +20,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
 	title: '北護課程搜尋 | NTUNHS C+',
 	description: '北護大學課程搜尋與預排課表',
+	icons: {
+		icon: withBasePath('/favicon.ico'),
+	},
 };
 
 export default function RootLayout({
