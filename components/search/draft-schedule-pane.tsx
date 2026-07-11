@@ -1,19 +1,93 @@
+'use client';
+
 import { forwardRef } from 'react';
+
+import { Button } from '@/components/ui/button';
+import type { Course } from '@/lib/course-api';
 import {
 	DRAFT_SCHEDULE_CELL_CLASS,
 	DRAFT_SCHEDULE_PERIOD_COUNT,
 	DRAFT_SCHEDULE_WEEKDAY_LABELS,
 } from '@/lib/draft-schedule-layout';
+import { getCoursesForScheduleCell } from '@/lib/schedule-conflict';
 import { cn } from '@/lib/utils';
 
 type DraftSchedulePaneProps = {
 	className?: string;
+	courses: Course[];
+	conflictIds: Set<number>;
+	onRemoveCourse: (courseId: number) => void;
 };
 
+function CloseIcon({ className }: { className?: string }) {
+	return (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			className={className}
+			aria-hidden
+		>
+			<path d="M18 6 6 18" />
+			<path d="m6 6 12 12" />
+		</svg>
+	);
+}
+
+function formatDraftScheduleSubtitle(courseCount: number, conflictCount: number): string {
+	if (courseCount === 0) {
+		return '從搜尋結果加入課程';
+	}
+
+	if (conflictCount === 0) {
+		return `${courseCount} 門課`;
+	}
+
+	return `${courseCount} 門課 · ${conflictCount} 門衝堂`;
+}
+
+type DraftScheduleChipProps = {
+	course: Course;
+	isConflict: boolean;
+	onRemove: () => void;
+};
+
+function DraftScheduleChip({ course, isConflict, onRemove }: DraftScheduleChipProps) {
+	return (
+		<div
+			className={cn(
+				'flex items-start gap-1 rounded border px-1.5 py-1 text-left text-[0.65rem] leading-snug',
+				isConflict
+					? 'border-destructive/40 bg-destructive/10 text-destructive'
+					: 'border-border bg-primary/10 text-foreground',
+			)}
+			title={`${course.courseName} · ${course.day} 第 ${course.startPeriod}–${course.endPeriod} 節`}
+		>
+			<span className="line-clamp-2 min-w-0 flex-1">{course.courseName}</span>
+			<Button
+				type="button"
+				variant="ghost"
+				size="icon-xs"
+				className={cn('shrink-0', isConflict ? 'text-destructive hover:text-destructive' : '')}
+				aria-label={`從預排課表移除 ${course.courseName}`}
+				onClick={onRemove}
+			>
+				<CloseIcon className="size-3" />
+			</Button>
+		</div>
+	);
+}
+
 export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>(function DraftSchedulePane(
-	{ className },
+	{ className, courses, conflictIds, onRemoveCourse },
 	ref,
 ) {
+	const conflictCount = conflictIds.size;
+
 	return (
 		<section
 			ref={ref}
@@ -22,7 +96,9 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 		>
 			<header className="shrink-0 border-b border-border px-4 py-3">
 				<h2 className="text-sm font-semibold">預排課表</h2>
-				<p className="text-xs text-muted-foreground">Draft Class Schedule</p>
+				<p className={cn('text-xs', conflictCount > 0 ? 'text-destructive' : 'text-muted-foreground')}>
+					{formatDraftScheduleSubtitle(courses.length, conflictCount)}
+				</p>
 			</header>
 			<div className="p-4">
 				<div className="grid grid-cols-[2.5rem_repeat(7,minmax(0,1fr))] gap-1 text-center text-xs text-muted-foreground">
@@ -32,21 +108,39 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 							{label}
 						</div>
 					))}
-					{Array.from({ length: DRAFT_SCHEDULE_PERIOD_COUNT }, (_, rowIndex) => (
-						<div key={rowIndex} className="contents">
-							<div className="flex items-center justify-center py-2 text-[0.65rem]">{rowIndex + 1}</div>
-							{DRAFT_SCHEDULE_WEEKDAY_LABELS.map((label) => (
-								<div
-									key={`${rowIndex}-${label}`}
-									className={cn(
-										DRAFT_SCHEDULE_CELL_CLASS,
-										'rounded-md border border-dashed border-border bg-muted/20',
-									)}
-									aria-hidden
-								/>
-							))}
-						</div>
-					))}
+					{Array.from({ length: DRAFT_SCHEDULE_PERIOD_COUNT }, (_, rowIndex) => {
+						const period = rowIndex + 1;
+
+						return (
+							<div key={rowIndex} className="contents">
+								<div className="flex items-center justify-center py-2 text-[0.65rem]">{period}</div>
+								{DRAFT_SCHEDULE_WEEKDAY_LABELS.map((label, dayIndex) => {
+									const dayNum = dayIndex + 1;
+									const cellCourses = getCoursesForScheduleCell(courses, dayNum, period);
+
+									return (
+										<div
+											key={`${rowIndex}-${label}`}
+											className={cn(
+												DRAFT_SCHEDULE_CELL_CLASS,
+												'flex flex-col gap-1 rounded-md border border-dashed border-border bg-muted/20 p-1',
+												cellCourses.length === 0 && 'items-center justify-center',
+											)}
+										>
+											{cellCourses.map((course) => (
+												<DraftScheduleChip
+													key={`${course.id}-${period}`}
+													course={course}
+													isConflict={conflictIds.has(course.id)}
+													onRemove={() => onRemoveCourse(course.id)}
+												/>
+											))}
+										</div>
+									);
+								})}
+							</div>
+						);
+					})}
 				</div>
 			</div>
 		</section>
