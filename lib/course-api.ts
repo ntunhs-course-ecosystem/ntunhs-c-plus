@@ -1,4 +1,5 @@
 import { PERIOD_MAX, PERIOD_MIN } from '@/lib/filter-catalog';
+import type { ScheduleCellSearchParams } from '@/lib/schedule-cell-search';
 
 export type FacetDepartment = {
 	id: string;
@@ -165,4 +166,6 @@ export const courseQueryKeys = {
 	all: ['courses'] as const,
 	facets: () => [...courseQueryKeys.all, 'facets'] as const,
 	search: (params: CourseSearchParams) => [...courseQueryKeys.all, 'search', params] as const,
+	scheduleCellSearch: (params: ScheduleCellSearchParams) =>
+		[...courseQueryKeys.all, 'scheduleCellSearch', params] as const,
 };
