@@ -7,6 +7,7 @@ import type { Course } from '@/lib/course-api';
 import {
 	DRAFT_SCHEDULE_CELL_CLASS,
 	DRAFT_SCHEDULE_PERIOD_COUNT,
+	DRAFT_SCHEDULE_PERIOD_TIME_LABELS,
 	DRAFT_SCHEDULE_WEEKDAY_LABELS,
 } from '@/lib/draft-schedule-layout';
 import { getCoursesForScheduleCell } from '@/lib/schedule-conflict';
@@ -109,7 +110,7 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 				</p>
 			</header>
 			<div className="p-4">
-				<div className="grid grid-cols-[2.5rem_repeat(7,minmax(0,1fr))] gap-1 text-center text-xs text-muted-foreground">
+				<div className="grid grid-cols-[minmax(3.5rem,auto)_repeat(7,minmax(0,1fr))] gap-1 text-center text-xs text-muted-foreground">
 					<div aria-hidden />
 					{DRAFT_SCHEDULE_WEEKDAY_LABELS.map((label) => (
 						<div key={label} className="py-1 font-medium">
@@ -121,7 +122,12 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 
 						return (
 							<div key={rowIndex} className="contents">
-								<div className="flex items-center justify-center py-2 text-[0.65rem]">{period}</div>
+								<div className="flex flex-col items-center justify-center gap-0.5 py-1 leading-tight">
+									<span className="text-[0.65rem] font-medium">{period}</span>
+									<span className="whitespace-nowrap text-[0.55rem]">
+										{DRAFT_SCHEDULE_PERIOD_TIME_LABELS[rowIndex]}
+									</span>
+								</div>
 								{DRAFT_SCHEDULE_WEEKDAY_LABELS.map((label, dayIndex) => {
 									const dayNum = dayIndex + 1;
 									const cellCourses = getCoursesForScheduleCell(courses, dayNum, period);
