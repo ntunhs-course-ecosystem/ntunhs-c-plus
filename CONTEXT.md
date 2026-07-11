@@ -88,6 +88,20 @@ Next.js `output: 'export'` 建置產物，部署至 GitHub Pages。無 Node serv
 | **Conflict Confirm Dialog（衝堂確認對話框）** | 將衝堂課程加入前，列出衝突課程並要求確認；主按鈕文案「仍要加入」 |
 | **Draft Remove（預排移除）** | 於 grid 課程 chip 上 ✕ 從 draft 移除；結果卡 Add 維持 disabled + ✓，不在卡上移除 |
 
+## Schedule Cell Search（格子查詢）
+
+點擊預排課表格子開啟獨立查詢 Dialog，查詢該星期「第 N 節起」至第 14 節 overlap 的課程；與主搜尋 URL 篩選隔離。見 ADR-0009。
+
+| 術語 | 說明 |
+|------|------|
+| **Schedule Cell（課表格子）** | `dayNum`（1–7）× `period`（1–14）的單一時間格；整格可點，chip／✕ 不冒泡 |
+| **Schedule Cell Search（格子查詢）** | 依格子推導 `semester` + `dayNum` + `periodFrom={period}` + `periodTo=14` 的 API 查詢；可選 `courseName` |
+| **Schedule Cell Search Dialog（格子查詢對話框）** | 標題 `{星期} · 第 {N} 節`；含課名 debounce 輸入與結果列表 |
+| **Cell Search Params（格子查詢參數）** | 獨立 `ScheduleCellSearchParams` 與 React Query key；**不進 URL** |
+| **Course Results List（課程結果列表）** | `SearchResultsPane` 與格子 Dialog 共用的卡片列表元件（含 Add、詳細資訊、載入更多） |
+
+學期未就緒時格子不可點。Dialog 內加入成功（含衝堂確認後）自動關閉並清空課名草稿。
+
 ## Search Result Pagination（搜尋結果分頁）
 
 Search API 以 **cursor**（課程 `id`）做 Seek Pagination；前端以 **「載入更多」** 累積各頁 `data`，cursor **不進 URL**。篩選變更時重置為第一頁。見 ADR-0004。

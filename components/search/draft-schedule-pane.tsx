@@ -11,6 +11,7 @@ import {
 	DRAFT_SCHEDULE_WEEKDAY_LABELS,
 } from '@/lib/draft-schedule-layout';
 import { getCoursesForScheduleCell } from '@/lib/schedule-conflict';
+import type { ScheduleCell } from '@/lib/schedule-cell-search';
 import { getCourseTypeStyle } from '@/lib/course-type-style';
 import { cn } from '@/lib/utils';
 
@@ -18,6 +19,8 @@ type DraftSchedulePaneProps = {
 	className?: string;
 	courses: Course[];
 	conflictIds: Set<number>;
+	cellsClickable: boolean;
+	onCellClick: (cell: ScheduleCell) => void;
 	onRemoveCourse: (courseId: number) => void;
 };
 
@@ -79,17 +82,26 @@ function DraftScheduleChip({ course, isConflict, onRemove }: DraftScheduleChipPr
 					: courseTypeStyle.chipClassName,
 			)}
 			title={`${course.courseName} · ${course.day} 第 ${course.startPeriod}–${course.endPeriod} 節`}
+			onClick={(event) => event.stopPropagation()}
 		>
-			<div className='pr-4'>
+			<div className="pr-4">
 				<span className="min-w-0 flex-1">{course.courseName}</span>
 			</div>
 			<Button
 				type="button"
 				variant="ghost"
 				size="icon-xs"
-				className={cn('shrink-0', 'text-destructive/80 hover:text-destructive', 'absolute right-1 top-0 cursor-pointer', 'hover:bg-transparent dark:hover:bg-transparent')}
+				className={cn(
+					'shrink-0',
+					'text-destructive/80 hover:text-destructive',
+					'absolute right-1 top-0 cursor-pointer',
+					'hover:bg-transparent dark:hover:bg-transparent',
+				)}
 				aria-label={`從預排課表移除 ${course.courseName}`}
-				onClick={onRemove}
+				onClick={(event) => {
+					event.stopPropagation();
+					onRemove();
+				}}
 			>
 				<CloseIcon className="size-3" />
 			</Button>
@@ -98,7 +110,7 @@ function DraftScheduleChip({ course, isConflict, onRemove }: DraftScheduleChipPr
 }
 
 export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>(function DraftSchedulePane(
-	{ className, courses, conflictIds, onRemoveCourse },
+	{ className, courses, conflictIds, cellsClickable, onCellClick, onRemoveCourse },
 	ref,
 ) {
 	const conflictCount = conflictIds.size;
@@ -141,11 +153,36 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 									return (
 										<div
 											key={`${rowIndex}-${label}`}
+											role={cellsClickable ? 'button' : undefined}
+											tabIndex={cellsClickable ? 0 : undefined}
+											aria-label={
+												cellsClickable ? `查詢週${label}第 ${period} 節起的課程` : undefined
+											}
 											className={cn(
 												DRAFT_SCHEDULE_CELL_CLASS,
 												'flex flex-col gap-1 rounded-md border border-dashed border-border bg-muted/20 p-1',
 												cellCourses.length === 0 && 'items-center justify-center',
+												cellsClickable
+													? 'cursor-pointer transition-colors hover:border-primary/40 hover:bg-muted/40'
+													: 'pointer-events-none opacity-60',
 											)}
+											onClick={
+												cellsClickable
+													? () => {
+															onCellClick({ dayNum, period });
+														}
+													: undefined
+											}
+											onKeyDown={
+												cellsClickable
+													? (event) => {
+															if (event.key === 'Enter' || event.key === ' ') {
+																event.preventDefault();
+																onCellClick({ dayNum, period });
+															}
+														}
+													: undefined
+											}
 										>
 											{cellCourses.map((course) => (
 												<DraftScheduleChip

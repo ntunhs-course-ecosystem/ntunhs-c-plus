@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { SiteHeader } from '@/components/layout/site-header';
 import { DraftSchedulePane } from '@/components/search/draft-schedule-pane';
+import { ScheduleCellSearchDialog } from '@/components/search/schedule-cell-search-dialog';
 import { SearchBlock } from '@/components/search/search-block';
 import { ThirdPartyNoticeAlert } from '@/components/search/third-party-notice-alert';
 import { SearchResultsPane, type SearchResultsPaneHandle } from '@/components/search/search-results-pane';
@@ -11,6 +12,7 @@ import { useDraftSchedule } from '@/hooks/use-draft-schedule';
 import { useDraftScheduleHeight } from '@/hooks/use-draft-schedule-height';
 import { useSearchFilters } from '@/hooks/use-search-filters';
 import { useCourseSearchInfiniteQuery, useFacetsQuery } from '@/lib/course-queries';
+import type { ScheduleCell } from '@/lib/schedule-cell-search';
 import { flattenCourseSearchPages, serializeCourseSearchFilterKey } from '@/lib/search-result-pagination';
 import { cn } from '@/lib/utils';
 
@@ -28,6 +30,16 @@ export function SearchPage() {
 
 	const activeSemester = filters.semester;
 	const draftSchedule = useDraftSchedule(activeSemester);
+
+	const [selectedCell, setSelectedCell] = useState<ScheduleCell | null>(null);
+	const [cellSearchOpen, setCellSearchOpen] = useState(false);
+
+	const cellsClickable = facetsQuery.isSuccess && isSemesterReady && activeSemester !== undefined;
+
+	useEffect(() => {
+		setCellSearchOpen(false);
+		setSelectedCell(null);
+	}, [activeSemester]);
 
 	const searchEnabled = facetsQuery.isSuccess && isSemesterReady && apiParams.semester !== undefined;
 
@@ -51,6 +63,13 @@ export function SearchPage() {
 		!isSemesterReady ||
 		(searchEnabled && courses.length === 0 && searchQuery.isFetching);
 	const isInitialError = facetsQuery.isError || (searchQuery.isError && courses.length === 0);
+
+	function handleCellSearchOpenChange(open: boolean) {
+		setCellSearchOpen(open);
+		if (!open) {
+			setSelectedCell(null);
+		}
+	}
 
 	return (
 		<div className="flex flex-col">
@@ -100,10 +119,26 @@ export function SearchPage() {
 						className="md:shrink-0"
 						courses={draftSchedule.courses}
 						conflictIds={draftSchedule.conflictIds}
+						cellsClickable={cellsClickable}
+						onCellClick={(cell) => {
+							setSelectedCell(cell);
+							setCellSearchOpen(true);
+						}}
 						onRemoveCourse={draftSchedule.removeCourse}
 					/>
 				</div>
 			</main>
+
+			<ScheduleCellSearchDialog
+				cell={selectedCell}
+				semester={activeSemester}
+				open={cellSearchOpen}
+				onOpenChange={handleCellSearchOpenChange}
+				isInDraft={draftSchedule.isInDraft}
+				hasProspectiveConflict={draftSchedule.hasProspectiveConflict}
+				getConflictsWith={draftSchedule.getConflictsWith}
+				onAddCourse={draftSchedule.addCourse}
+			/>
 		</div>
 	);
 }
