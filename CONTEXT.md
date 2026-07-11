@@ -75,6 +75,16 @@ Search API 以 **cursor**（課程 `id`）做 Seek Pagination；前端以 **「�
 | **Load More（載入更多）** | 以 `pagination.nextCursor` 請求下一 Search Page 的明確 UI 動作；按鈕文案「載入更多」，置於列表底部 |
 | **Filter Scroll Reset（篩選捲動重置）** | 篩選條件變更、結果重置為第一頁時，結果列表 scroll 回頂部 |
 
+## Course Detail（課程詳細資訊）
+
+搜尋結果卡片可開啟 **Course Detail Dialog**，顯示 Search API 已回傳的長文字：`courseAbstract`、`courseEngAbstract`、`note`。無額外 fetch。見 ADR-0005。
+
+| 術語 | 說明 |
+|------|------|
+| **Course Result Card（課程結果卡）** | `SearchResultsPane` 內單筆課程的摘要卡片 |
+| **Course Detail Dialog（課程詳細資訊對話框）** | 點擊「詳細資訊」後顯示三欄長文的 modal |
+| **Detail Content（詳細內容）** | `courseAbstract`／`courseEngAbstract`／`note` 三者之一；至少一項非空才顯示 trigger |
+
 ## Semester Resolution（學期解析）
 
 決定搜尋頁初始學期的優先序：**URL param → localStorage → facets 最新學期**。使用者變更學期時同時更新 URL 與 localStorage。見 ADR-0001 §3。

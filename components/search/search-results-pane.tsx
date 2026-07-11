@@ -1,7 +1,9 @@
 'use client';
 
-import { forwardRef, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 
+import { CourseDetailDialog } from '@/components/search/course-detail-dialog';
+import { CourseResultCard } from '@/components/search/course-result-card';
 import { Button } from '@/components/ui/button';
 import type { Course } from '@/lib/course-api';
 import { formatLoadedCountSubtitle } from '@/lib/search-result-pagination';
@@ -23,10 +25,6 @@ type SearchResultsPaneProps = {
 	onRetryLoadMore: () => void;
 };
 
-function formatCourseSchedule(course: Course): string {
-	return `${course.day} 第 ${course.startPeriod}–${course.endPeriod} 節`;
-}
-
 export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResultsPaneProps>(
 	function SearchResultsPane(
 		{
@@ -43,6 +41,7 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 		ref,
 	) {
 		const scrollContainerRef = useRef<HTMLDivElement>(null);
+		const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
 
 		useImperativeHandle(ref, () => ({
 			scrollToTop: () => {
@@ -99,27 +98,11 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 
 							{!isInitialError && !isInitialLoading
 								? courses.map((course) => (
-										<article key={course.id} className="rounded-lg border border-border bg-muted/10 p-3">
-											<h3 className="text-sm font-medium leading-snug">{course.courseName}</h3>
-											<p className="mt-1 text-xs text-muted-foreground">{course.department}</p>
-											<dl className="mt-2 space-y-1 text-xs text-muted-foreground">
-												<div className="flex flex-wrap gap-x-2">
-													<dt className="sr-only">課別</dt>
-													<dd>{course.courseType}</dd>
-													<span aria-hidden>·</span>
-													<dt className="sr-only">年級</dt>
-													<dd>{course.grade} 年級</dd>
-												</div>
-												<div>
-													<dt className="sr-only">上課時間</dt>
-													<dd>{formatCourseSchedule(course)}</dd>
-												</div>
-												<div>
-													<dt className="sr-only">教師</dt>
-													<dd>{course.mainTeacherName}</dd>
-												</div>
-											</dl>
-										</article>
+										<CourseResultCard
+											key={course.id}
+											course={course}
+											onShowDetail={setSelectedCourse}
+										/>
 									))
 								: null}
 
@@ -146,6 +129,16 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 						</div>
 					</div>
 				</div>
+
+				<CourseDetailDialog
+					course={selectedCourse}
+					open={selectedCourse !== null}
+					onOpenChange={(open) => {
+						if (!open) {
+							setSelectedCourse(null);
+						}
+					}}
+				/>
 			</section>
 		);
 	},
