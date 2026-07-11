@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import type { Course } from '@/lib/course-api';
 import { formatCourseSchedule, hasCourseDetailContent } from '@/lib/course-detail';
+import { getCourseTypeStyle } from '@/lib/course-type-style';
 import { cn } from '@/lib/utils';
 
 type CourseResultCardProps = {
@@ -56,6 +58,7 @@ export function CourseResultCard({
 }: CourseResultCardProps) {
 	const showDetailTrigger = hasCourseDetailContent(course);
 	const showConflictStyle = hasProspectiveConflict && !isInDraft;
+	const courseTypeStyle = getCourseTypeStyle(course.courseType);
 
 	return (
 		<article
@@ -68,10 +71,13 @@ export function CourseResultCard({
 				<h3 className="text-sm font-medium leading-snug">{course.courseName}</h3>
 				<p className="mt-1 text-xs text-muted-foreground">{course.department}</p>
 				<dl className="mt-2 space-y-1 text-xs text-muted-foreground">
-					<div className="flex flex-wrap gap-x-2">
+					<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 						<dt className="sr-only">課別</dt>
-						<dd>{course.courseType}</dd>
-						<span aria-hidden>·</span>
+						<dd>
+							<Badge variant="outline" className={cn('text-xs', courseTypeStyle.badgeClassName)}>
+								{courseTypeStyle.label}
+							</Badge>
+						</dd>
 						<dt className="sr-only">年級</dt>
 						<dd>{course.grade} 年級</dd>
 					</div>

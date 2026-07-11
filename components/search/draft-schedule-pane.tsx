@@ -11,6 +11,7 @@ import {
 	DRAFT_SCHEDULE_WEEKDAY_LABELS,
 } from '@/lib/draft-schedule-layout';
 import { getCoursesForScheduleCell } from '@/lib/schedule-conflict';
+import { getCourseTypeStyle } from '@/lib/course-type-style';
 import { cn } from '@/lib/utils';
 
 type DraftSchedulePaneProps = {
@@ -64,13 +65,18 @@ type DraftScheduleChipProps = {
 };
 
 function DraftScheduleChip({ course, isConflict, onRemove }: DraftScheduleChipProps) {
+	const courseTypeStyle = getCourseTypeStyle(course.courseType);
+
 	return (
 		<div
 			className={cn(
-				'relative flex items-start gap-1 rounded border px-1.5 py-1 text-left text-sm leading-snug ',
+				'relative flex items-start gap-1 rounded border px-1.5 py-1 text-left text-sm leading-snug',
 				isConflict
-					? 'border-destructive/40 bg-destructive/10 text-destructive'
-					: 'border-border bg-primary/10 text-foreground',
+					? cn(
+							'border-l-2 border-destructive/40 bg-destructive/10 text-destructive',
+							courseTypeStyle.accentBorderClassName,
+						)
+					: courseTypeStyle.chipClassName,
 			)}
 			title={`${course.courseName} · ${course.day} 第 ${course.startPeriod}–${course.endPeriod} 節`}
 		>
@@ -81,7 +87,7 @@ function DraftScheduleChip({ course, isConflict, onRemove }: DraftScheduleChipPr
 				type="button"
 				variant="ghost"
 				size="icon-xs"
-				className={cn('shrink-0', isConflict ? 'text-destructive hover:text-destructive' : '', 'absolute right-1 top-0')}
+				className={cn('shrink-0', 'text-destructive/80 hover:text-destructive', 'absolute right-1 top-0 cursor-pointer', 'hover:bg-transparent dark:hover:bg-transparent')}
 				aria-label={`從預排課表移除 ${course.courseName}`}
 				onClick={onRemove}
 			>
