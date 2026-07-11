@@ -1,7 +1,8 @@
 'use client';
 
-import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
 
+import { ConflictConfirmDialog } from '@/components/search/conflict-confirm-dialog';
 import { CourseDetailDialog } from '@/components/search/course-detail-dialog';
 import { CourseResultCard } from '@/components/search/course-result-card';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,10 @@ type SearchResultsPaneProps = {
 	isLoadMoreError: boolean;
 	onLoadMore: () => void;
 	onRetryLoadMore: () => void;
+	isInDraft: (courseId: number) => boolean;
+	hasProspectiveConflict: (course: Course) => boolean;
+	getConflictsWith: (course: Course) => Course[];
+	onAddCourse: (course: Course) => void;
 };
 
 export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResultsPaneProps>(
@@ -37,11 +42,16 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 			isLoadMoreError,
 			onLoadMore,
 			onRetryLoadMore,
+			isInDraft,
+			hasProspectiveConflict,
+			getConflictsWith,
+			onAddCourse,
 		},
 		ref,
 	) {
 		const scrollContainerRef = useRef<HTMLDivElement>(null);
 		const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+		const [pendingConflictCourse, setPendingConflictCourse] = useState<Course | null>(null);
 
 		useImperativeHandle(ref, () => ({
 			scrollToTop: () => {
@@ -51,10 +61,29 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 			},
 		}));
 
+		const handleAddCourse = useCallback(
+			(course: Course) => {
+				if (isInDraft(course.id)) {
+					return;
+				}
+
+				const conflicts = getConflictsWith(course);
+				if (conflicts.length > 0) {
+					setPendingConflictCourse(course);
+					return;
+				}
+
+				onAddCourse(course);
+			},
+			[getConflictsWith, isInDraft, onAddCourse],
+		);
+
 		const subtitle = formatLoadedCountSubtitle(courses.length, {
 			isInitialLoading,
 			hasNextPage,
 		});
+
+		const pendingConflicts = pendingConflictCourse ? getConflictsWith(pendingConflictCourse) : [];
 
 		return (
 			<section
@@ -69,7 +98,6 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 					<h2 className="text-sm font-semibold">搜尋結果</h2>
 					<p className="text-xs text-muted-foreground">{subtitle}</p>
 				</header>
-				{/* absolute 脫離文件流，避免長列表撐高整頁 */}
 				<div className="relative min-h-0 flex-1">
 					<div
 						ref={scrollContainerRef}
@@ -101,7 +129,10 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 										<CourseResultCard
 											key={course.id}
 											course={course}
+											isInDraft={isInDraft(course.id)}
+											hasProspectiveConflict={hasProspectiveConflict(course)}
 											onShowDetail={setSelectedCourse}
+											onAdd={handleAddCourse}
 										/>
 									))
 								: null}
@@ -137,6 +168,23 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 						if (!open) {
 							setSelectedCourse(null);
 						}
+					}}
+				/>
+
+				<ConflictConfirmDialog
+					course={pendingConflictCourse}
+					conflicts={pendingConflicts}
+					open={pendingConflictCourse !== null}
+					onOpenChange={(open) => {
+						if (!open) {
+							setPendingConflictCourse(null);
+						}
+					}}
+					onConfirm={() => {
+						if (pendingConflictCourse) {
+							onAddCourse(pendingConflictCourse);
+						}
+						setPendingConflictCourse(null);
 					}}
 				/>
 			</section>

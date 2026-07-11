@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { DraftSchedulePane } from '@/components/search/draft-schedule-pane';
 import { SearchBlock } from '@/components/search/search-block';
 import { SearchResultsPane, type SearchResultsPaneHandle } from '@/components/search/search-results-pane';
+import { useDraftSchedule } from '@/hooks/use-draft-schedule';
 import { useDraftScheduleHeight } from '@/hooks/use-draft-schedule-height';
 import { useSearchFilters } from '@/hooks/use-search-filters';
 import { useCourseSearchInfiniteQuery, useFacetsQuery } from '@/lib/course-queries';
@@ -24,6 +25,9 @@ export function SearchPage() {
 		facetsReady,
 	});
 
+	const activeSemester = filters.semester;
+	const draftSchedule = useDraftSchedule(activeSemester);
+
 	const searchEnabled = facetsQuery.isSuccess && isSemesterReady && apiParams.semester !== undefined;
 
 	const searchQuery = useCourseSearchInfiniteQuery(apiParams, {
@@ -37,7 +41,6 @@ export function SearchPage() {
 
 	const filterKey = useMemo(() => serializeCourseSearchFilterKey(apiParams), [apiParams]);
 
-	// ADR-0004 §9：篩選變更時捲回列表頂部
 	useEffect(() => {
 		resultsPaneRef.current?.scrollToTop();
 	}, [filterKey]);
@@ -84,9 +87,19 @@ export function SearchPage() {
 							onRetryLoadMore={() => {
 								void searchQuery.fetchNextPage();
 							}}
+							isInDraft={draftSchedule.isInDraft}
+							hasProspectiveConflict={draftSchedule.hasProspectiveConflict}
+							getConflictsWith={draftSchedule.getConflictsWith}
+							onAddCourse={draftSchedule.addCourse}
 						/>
 					</div>
-					<DraftSchedulePane ref={scheduleRef} className="md:shrink-0" />
+					<DraftSchedulePane
+						ref={scheduleRef}
+						className="md:shrink-0"
+						courses={draftSchedule.courses}
+						conflictIds={draftSchedule.conflictIds}
+						onRemoveCourse={draftSchedule.removeCourse}
+					/>
 				</div>
 			</main>
 		</div>

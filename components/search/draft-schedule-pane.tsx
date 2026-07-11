@@ -38,16 +38,22 @@ function CloseIcon({ className }: { className?: string }) {
 	);
 }
 
-function formatDraftScheduleSubtitle(courseCount: number, conflictCount: number): string {
+function DraftScheduleSubtitle({ courseCount, conflictCount }: { courseCount: number; conflictCount: number }) {
 	if (courseCount === 0) {
-		return '從搜尋結果加入課程';
+		return <span>從搜尋結果加入課程</span>;
 	}
 
-	if (conflictCount === 0) {
-		return `${courseCount} 門課`;
-	}
-
-	return `${courseCount} 門課 · ${conflictCount} 門衝堂`;
+	return (
+		<span>
+			{courseCount} 門課
+			{conflictCount > 0 ? (
+				<>
+					{' · '}
+					<span className="text-destructive">{conflictCount} 門衝堂</span>
+				</>
+			) : null}
+		</span>
+	);
 }
 
 type DraftScheduleChipProps = {
@@ -96,8 +102,8 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 		>
 			<header className="shrink-0 border-b border-border px-4 py-3">
 				<h2 className="text-sm font-semibold">預排課表</h2>
-				<p className={cn('text-xs', conflictCount > 0 ? 'text-destructive' : 'text-muted-foreground')}>
-					{formatDraftScheduleSubtitle(courses.length, conflictCount)}
+				<p className="text-xs text-muted-foreground">
+					<DraftScheduleSubtitle courseCount={courses.length} conflictCount={conflictCount} />
 				</p>
 			</header>
 			<div className="p-4">

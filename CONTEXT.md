@@ -64,6 +64,19 @@ Next.js `output: 'export'` 建置產物，部署至 GitHub Pages。無 Node serv
 
 持久化暫定 `localStorage`（依學期分 key）；帳號同步留待後續 ADR。骨架階段右欄為空白 grid placeholder。
 
+## Draft Schedule Add（加入預排課表）
+
+使用者從 **Course Result Card** 右側 Add 按鈕將課程加入當前學期的 draft；衝堂檢查與顯示見 ADR-0006。
+
+| 術語 | 說明 |
+|------|------|
+| **Draft Entry（預排項目）** | draft 內一筆 `Course`（以 `course.id` 唯一） |
+| **Schedule Conflict（衝堂）** | 同 `dayNum` 且節次區間 overlap 的兩門課 |
+| **Conflict Set（衝堂集合）** | draft 內參與至少一對衝堂的所有 `course.id` |
+| **Prospective Conflict（將衝堂）** | 尚未加入、但與現有 draft 衝堂的搜尋結果課程 |
+| **Conflict Confirm Dialog（衝堂確認對話框）** | 將衝堂課程加入前，列出衝突課程並要求確認；主按鈕文案「仍要加入」 |
+| **Draft Remove（預排移除）** | 於 grid 課程 chip 上 ✕ 從 draft 移除；結果卡 Add 維持 disabled + ✓，不在卡上移除 |
+
 ## Search Result Pagination（搜尋結果分頁）
 
 Search API 以 **cursor**（課程 `id`）做 Seek Pagination；前端以 **「載入更多」** 累積各頁 `data`，cursor **不進 URL**。篩選變更時重置為第一頁。見 ADR-0004。
