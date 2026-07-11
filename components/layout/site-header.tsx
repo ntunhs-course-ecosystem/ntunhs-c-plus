@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { cn } from '@/lib/utils';
 import { withBasePath } from '@/lib/site-path';
 
@@ -24,10 +25,11 @@ export function SiteHeader({ className }: SiteHeaderProps) {
 					className="size-8 shrink-0 rounded-lg object-contain"
 					priority
 				/>
-				<div className="min-w-0">
+				<div className="min-w-0 flex-1">
 					<p className="truncate text-sm font-semibold leading-none">北護課程搜尋</p>
 					<p className="truncate text-xs text-muted-foreground">NTUNHS C+</p>
 				</div>
+				<ThemeToggle />
 			</div>
 		</header>
 	);
