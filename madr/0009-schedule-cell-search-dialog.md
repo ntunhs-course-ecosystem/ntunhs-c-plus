@@ -75,7 +75,7 @@ Dialog 內可選追加 `courseName`（見 §4）；其餘維度（系所、課�
 | 副標 | 可選：沿用 `formatLoadedCountSubtitle` 顯示已載入筆數 |
 | 課名輸入 | Title 下方 |
 | 結果區 | 可捲動列表；最大高度約 `max-h-[70vh]` 或等效，避免全螢幕過長 |
-| 分頁 | **載入更多** + cursor 累積（ADR-0004 同款） |
+| 分頁 | **點擊載入更多** + cursor 累積（ADR-0004 同款） |
 
 ### 6. 結果列表複用（Course Results List）
 
@@ -84,7 +84,7 @@ Dialog 內可選追加 `courseName`（見 §4）；其餘維度（系所、課�
 | 職責 | 內容 |
 |------|------|
 | 列表 | `CourseResultCard` 映射、初始 loading skeleton、空結果、錯誤態 |
-| 分頁 | 「載入更多」、載入中、重試 |
+| 分頁 | 「點擊載入更多」、載入中、重試 |
 | 互動 | Add 流程、`CourseDetailDialog`、`ConflictConfirmDialog`（props 注入 draft 相關 callback） |
 
 `SearchResultsPane` 保留：**pane 外框**、標題列、desktop scroll 容器、`scrollToTop` imperative handle。

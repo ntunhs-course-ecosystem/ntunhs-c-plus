@@ -110,7 +110,7 @@ Search API 以 **cursor**（課程 `id`）做 Seek Pagination；前端以 **「�
 |------|------|
 | **Search Page（搜尋頁）** | 單次 API 請求回傳的課程批次；預設 `limit=20` |
 | **Accumulated Results（累積結果）** | 同一組篩選下，使用者透過「載入更多」合併的多個 Search Page |
-| **Load More（載入更多）** | 以 `pagination.nextCursor` 請求下一 Search Page 的明確 UI 動作；按鈕文案「載入更多」，置於列表底部 |
+| **Load More（載入更多）** | 以 `pagination.nextCursor` 請求下一 Search Page 的明確 UI 動作；按鈕文案「點擊載入更多」，置於列表底部 |
 | **Filter Scroll Reset（篩選捲動重置）** | 篩選條件變更、結果重置為第一頁時，結果列表 scroll 回頂部 |
 
 ## Course Detail（課程詳細資訊）

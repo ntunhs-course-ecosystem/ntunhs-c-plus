@@ -114,7 +114,7 @@ export function CourseResultsList({
 						onClick={onLoadMore}
 						disabled={isFetchingNextPage}
 					>
-						{isFetchingNextPage ? '載入中…' : '載入更多'}
+						{isFetchingNextPage ? '載入中…' : '點擊載入更多'}
 					</Button>
 				) : null}
 
