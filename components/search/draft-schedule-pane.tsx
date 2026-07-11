@@ -73,7 +73,7 @@ function DraftScheduleChip({ course, isConflict, onRemove }: DraftScheduleChipPr
 	return (
 		<div
 			className={cn(
-				'relative flex items-start gap-1 rounded border px-1.5 py-1 text-left text-sm leading-snug',
+				'relative rounded border px-1.5 py-1 text-left text-sm leading-snug',
 				isConflict
 					? cn(
 							'border-l-2 border-destructive/40 bg-destructive/10 text-destructive',
@@ -84,17 +84,15 @@ function DraftScheduleChip({ course, isConflict, onRemove }: DraftScheduleChipPr
 			title={`${course.courseName} · ${course.day} 第 ${course.startPeriod}–${course.endPeriod} 節`}
 			onClick={(event) => event.stopPropagation()}
 		>
-			<div className="pr-4">
-				<span className="min-w-0 flex-1">{course.courseName}</span>
-			</div>
+			{/* Mobile：pt 預留 ✕ 點擊區，避免與課名首行重疊 */}
+			<span className="block min-w-0 sm:pr-4 pt-5 wrap-break-word sm:pt-0">{course.courseName}</span>
 			<Button
 				type="button"
 				variant="ghost"
 				size="icon-xs"
 				className={cn(
-					'shrink-0',
+					'absolute right-0 top-0 shrink-0',
 					'text-destructive/80 hover:text-destructive',
-					'absolute right-1 top-0 cursor-pointer',
 					'hover:bg-transparent dark:hover:bg-transparent',
 				)}
 				aria-label={`從預排課表移除 ${course.courseName}`}

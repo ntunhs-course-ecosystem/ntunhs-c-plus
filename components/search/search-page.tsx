@@ -94,7 +94,7 @@ export function SearchPage() {
 					<div className="w-full md:h-full md:w-[30%] md:min-h-0 md:shrink-0 md:overflow-hidden">
 						<SearchResultsPane
 							ref={resultsPaneRef}
-							className="h-1/2 min-h-0"
+							className="h-[320px] min-h-0 md:h-full"
 							courses={courses}
 							isInitialLoading={isInitialLoading}
 							isInitialError={isInitialError}
