@@ -2,6 +2,18 @@
 
 北護課程搜尋前端（`ntunhs-c-plus`）。課程資料與 Facets API 由同 monorepo 的 `course-crawler` 提供。
 
+## Design Token（設計語意色）
+
+色彩定義於 `app/globals.css`（OKLCH CSS variables），元件僅使用 Tailwind 語意 class（`bg-primary`、`text-muted-foreground` 等）。見 ADR-0003。
+
+| 術語 | 說明 |
+|------|------|
+| **Brand Color（品牌主色）** | `#4a9f90` → `oklch(0.623 0.086 174.7)`，映射至 `--primary`（light） |
+| **Teal Wash（青綠底色）** | Light mode 背景／卡片極低 chroma 青綠 tint，強化品牌感 |
+| **Lighter Teal Primary** | Dark mode `--primary` 提高亮度（`oklch(0.75 0.10 175)`），確保深色底對比 |
+| **Semantic Token** | shadcn 語意變數：`primary`、`secondary`、`muted`、`accent`、`destructive` 等 |
+| **Theme Toggle** | Header 右側按鈕，以 `next-themes` 在 light / dark 間切換；預設跟隨 `system` |
+
 ## Filter Catalog（篩選目錄）
 
 前端 bundle 的 Cold Dimension 靜態定義，路徑 `lib/filter-catalog.ts`。含課別、年級、星期、節次等固定值域；頁面載入時直接 import，不需額外 request。
