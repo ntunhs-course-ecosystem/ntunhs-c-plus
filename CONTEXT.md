@@ -54,7 +54,7 @@ Next.js `output: 'export'` 建置產物，部署至 GitHub Pages。無 Node serv
 
 | 區塊 | 說明 |
 |------|------|
-| **Site Header** | Sticky；僅 Logo + 站名 |
+| **Site Header** | Sticky；Logo（回首頁）+ 站名 + 全站導覽 + Theme Toggle |
 | **Search Block** | 全部篩選；可摺疊，預設摺疊 |
 | **Search Results** | 搜尋結果列表（desktop 左 30%） |
 | **Draft Class Schedule** | 預排課表（desktop 右 70%） |
@@ -112,3 +112,13 @@ Search API 以 **cursor**（課程 `id`）做 Seek Pagination；前端以 **「�
 ## Semester Resolution（學期解析）
 
 決定搜尋頁初始學期的優先序：**URL param → localStorage → facets 最新學期**。使用者變更學期時同時更新 URL 與 localStorage。見 ADR-0001 §3。
+
+## Site Navigation（全站導覽）
+
+`SiteHeader` 內文字連結，定義於 `lib/site-nav.ts`。各頁各自 render Header（見 ADR-0008）。
+
+| 術語 | 說明 |
+|------|------|
+| **Site Nav Item（導覽項目）** | `課程查詢`（`/`）與 `免責聲明`（`/privacy-policy`） |
+| **Nav Active State（導覽作用中）** | 以 `usePathname()` 比對當前路由；active 項 `bg-accent` |
+| **Privacy Policy Page（免責聲明頁）** | 靜態 Server Component；合併非官方聲明、資料準確性、使用風險、localStorage 隱私說明 |
