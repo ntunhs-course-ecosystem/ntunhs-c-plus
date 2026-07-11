@@ -36,9 +36,15 @@ export function SearchPage() {
 
 	const cellsClickable = facetsQuery.isSuccess && isSemesterReady && activeSemester !== undefined;
 
+	function handleCellSearchOpenChange(open: boolean) {
+		setCellSearchOpen(open);
+		if (!open) {
+			setSelectedCell(null);
+		}
+	}
+
 	useEffect(() => {
-		setCellSearchOpen(false);
-		setSelectedCell(null);
+		handleCellSearchOpenChange(false);
 	}, [activeSemester]);
 
 	const searchEnabled = facetsQuery.isSuccess && isSemesterReady && apiParams.semester !== undefined;
@@ -63,13 +69,6 @@ export function SearchPage() {
 		!isSemesterReady ||
 		(searchEnabled && courses.length === 0 && searchQuery.isFetching);
 	const isInitialError = facetsQuery.isError || (searchQuery.isError && courses.length === 0);
-
-	function handleCellSearchOpenChange(open: boolean) {
-		setCellSearchOpen(open);
-		if (!open) {
-			setSelectedCell(null);
-		}
-	}
 
 	return (
 		<div className="flex flex-col">

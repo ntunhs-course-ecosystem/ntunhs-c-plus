@@ -164,7 +164,7 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 												cellCourses.length === 0 && 'items-center justify-center',
 												cellsClickable
 													? 'cursor-pointer transition-colors hover:border-primary/40 hover:bg-muted/40'
-													: 'pointer-events-none opacity-60',
+													: 'opacity-60',
 											)}
 											onClick={
 												cellsClickable

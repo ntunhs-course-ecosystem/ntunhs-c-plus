@@ -67,6 +67,13 @@ export function ScheduleCellSearchDialog({
 		return () => window.clearTimeout(timer);
 	}, [courseNameDraft]);
 
+	useEffect(() => {
+		if (!open) {
+			setCourseNameDraft('');
+			setDebouncedCourseName('');
+		}
+	}, [open]);
+
 	const searchParams = useMemo(() => {
 		if (!cell || semester === undefined) {
 			return null;
@@ -106,16 +113,11 @@ export function ScheduleCellSearchDialog({
 	});
 
 	function handleOpenChange(nextOpen: boolean) {
-		if (!nextOpen) {
-			setCourseNameDraft('');
-			setDebouncedCourseName('');
-		}
-
 		onOpenChange(nextOpen);
 	}
 
 	function handleAddCourseSuccess() {
-		handleOpenChange(false);
+		onOpenChange(false);
 	}
 
 	return (
