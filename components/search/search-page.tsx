@@ -1,16 +1,20 @@
 'use client';
 
+import { useEffect, useMemo, useRef } from 'react';
+
 import { SiteHeader } from '@/components/layout/site-header';
 import { DraftSchedulePane } from '@/components/search/draft-schedule-pane';
 import { SearchBlock } from '@/components/search/search-block';
-import { SearchResultsPane } from '@/components/search/search-results-pane';
+import { SearchResultsPane, type SearchResultsPaneHandle } from '@/components/search/search-results-pane';
 import { useDraftScheduleHeight } from '@/hooks/use-draft-schedule-height';
 import { useSearchFilters } from '@/hooks/use-search-filters';
-import { useCourseSearchQuery, useFacetsQuery } from '@/lib/course-queries';
+import { useCourseSearchInfiniteQuery, useFacetsQuery } from '@/lib/course-queries';
+import { flattenCourseSearchPages, serializeCourseSearchFilterKey } from '@/lib/search-result-pagination';
 import { cn } from '@/lib/utils';
 
 export function SearchPage() {
 	const { scheduleRef, scheduleHeight } = useDraftScheduleHeight();
+	const resultsPaneRef = useRef<SearchResultsPaneHandle>(null);
 	const facetsQuery = useFacetsQuery();
 	const facetsReady = !facetsQuery.isLoading && (facetsQuery.isSuccess || facetsQuery.isError);
 
@@ -20,9 +24,29 @@ export function SearchPage() {
 		facetsReady,
 	});
 
-	const searchQuery = useCourseSearchQuery(apiParams, {
-		enabled: facetsQuery.isSuccess && isSemesterReady && apiParams.semester !== undefined,
+	const searchEnabled = facetsQuery.isSuccess && isSemesterReady && apiParams.semester !== undefined;
+
+	const searchQuery = useCourseSearchInfiniteQuery(apiParams, {
+		enabled: searchEnabled,
 	});
+
+	const courses = useMemo(
+		() => flattenCourseSearchPages(searchQuery.data?.pages),
+		[searchQuery.data?.pages],
+	);
+
+	const filterKey = useMemo(() => serializeCourseSearchFilterKey(apiParams), [apiParams]);
+
+	// ADR-0004 §9：篩選變更時捲回列表頂部
+	useEffect(() => {
+		resultsPaneRef.current?.scrollToTop();
+	}, [filterKey]);
+
+	const isInitialLoading =
+		facetsQuery.isLoading ||
+		!isSemesterReady ||
+		(searchEnabled && courses.length === 0 && searchQuery.isFetching);
+	const isInitialError = facetsQuery.isError || (searchQuery.isError && courses.length === 0);
 
 	return (
 		<div className="flex flex-col">
@@ -46,11 +70,20 @@ export function SearchPage() {
 				>
 					<div className="w-full md:h-full md:w-[30%] md:min-h-0 md:shrink-0 md:overflow-hidden">
 						<SearchResultsPane
+							ref={resultsPaneRef}
 							className="h-1/2 min-h-0"
-							courses={searchQuery.data?.data ?? []}
-							isLoading={searchQuery.isLoading || facetsQuery.isLoading || !isSemesterReady}
-							isError={facetsQuery.isError || searchQuery.isError}
-							totalHint={searchQuery.data?.data.length}
+							courses={courses}
+							isInitialLoading={isInitialLoading}
+							isInitialError={isInitialError}
+							hasNextPage={searchQuery.hasNextPage}
+							isFetchingNextPage={searchQuery.isFetchingNextPage}
+							isLoadMoreError={searchQuery.isFetchNextPageError}
+							onLoadMore={() => {
+								void searchQuery.fetchNextPage();
+							}}
+							onRetryLoadMore={() => {
+								void searchQuery.fetchNextPage();
+							}}
 						/>
 					</div>
 					<DraftSchedulePane ref={scheduleRef} className="md:shrink-0" />

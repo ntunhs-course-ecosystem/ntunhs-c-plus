@@ -1,6 +1,14 @@
 'use client';
 
-import { useQuery, type UseQueryOptions, type UseQueryResult } from '@tanstack/react-query';
+import {
+	useInfiniteQuery,
+	useQuery,
+	type InfiniteData,
+	type UseInfiniteQueryOptions,
+	type UseInfiniteQueryResult,
+	type UseQueryOptions,
+	type UseQueryResult,
+} from '@tanstack/react-query';
 
 import {
 	courseQueryKeys,
@@ -10,6 +18,7 @@ import {
 	type CourseSearchResponse,
 	type FacetsResponse,
 } from '@/lib/course-api';
+import { getCourseSearchNextPageParam, SEARCH_RESULT_PAGE_SIZE } from '@/lib/search-result-pagination';
 
 /** ADR-0001：facets 不做 client cache，每次 mount 重新 fetch */
 const FACETS_NO_CLIENT_CACHE_OPTIONS = {
@@ -44,13 +53,35 @@ export function useFacetsQuery(
 	});
 }
 
-export function useCourseSearchQuery(
+type CourseSearchInfiniteQueryKey = ReturnType<typeof courseQueryKeys.search>;
+type CourseSearchPageParam = number | undefined;
+
+export type UseCourseSearchInfiniteQueryOptions = Omit<
+	UseInfiniteQueryOptions<
+		CourseSearchResponse,
+		Error,
+		InfiniteData<CourseSearchResponse>,
+		CourseSearchInfiniteQueryKey,
+		CourseSearchPageParam
+	>,
+	'queryKey' | 'queryFn' | 'getNextPageParam' | 'initialPageParam'
+>;
+
+/** ADR-0004：cursor 分頁累積搜尋結果 */
+export function useCourseSearchInfiniteQuery(
 	params: CourseSearchParams,
-	options?: Omit<UseQueryOptions<CourseSearchResponse>, 'queryKey' | 'queryFn'>,
-): UseQueryResult<CourseSearchResponse> {
-	return useQuery({
+	options?: UseCourseSearchInfiniteQueryOptions,
+): UseInfiniteQueryResult<InfiniteData<CourseSearchResponse>, Error> {
+	return useInfiniteQuery({
 		queryKey: courseQueryKeys.search(params),
-		queryFn: () => fetchCourses(params),
+		queryFn: ({ pageParam }) =>
+			fetchCourses({
+				...params,
+				limit: SEARCH_RESULT_PAGE_SIZE,
+				cursor: pageParam,
+			}),
+		initialPageParam: undefined,
+		getNextPageParam: getCourseSearchNextPageParam,
 		...options,
 	});
 }
