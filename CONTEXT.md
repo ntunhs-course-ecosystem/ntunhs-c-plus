@@ -14,6 +14,17 @@
 | **Semantic Token** | shadcn 語意變數：`primary`、`secondary`、`muted`、`accent`、`destructive` 等 |
 | **Theme Toggle** | Header 右側按鈕，以 `next-themes` 在 light / dark 間切換；預設跟隨 `system` |
 
+## Course Type Color（課別色彩）
+
+四種 `courseType` 的語意色 token，定義於 `app/globals.css`（`--course-*`），映射與 class 集中於 `lib/course-type-style.ts`。見 ADR-0007。
+
+| 術語 | 說明 |
+|------|------|
+| **Course Type Color（課別色彩）** | 依 `courseType` 值域著色；通識藍系、專業必修品牌青綠、專業選修琥珀 |
+| **Course Type Badge（課別徽章）** | `CourseResultCard` 上以 shadcn Badge 顯示簡稱（如 `通識必修`） |
+| **Course Type Chip Style（課別 Chip 樣式）** | `DraftScheduleChip` 一般狀態的 bg／border／text token class |
+| **Course Type Accent Bar（課別色條）** | 衝堂 chip 左側 2px 課別色條（`accentBorderClassName`）；衝堂紅仍為主語意 |
+
 ## Filter Catalog（篩選目錄）
 
 前端 bundle 的 Cold Dimension 靜態定義，路徑 `lib/filter-catalog.ts`。含課別、年級、星期、節次等固定值域；頁面載入時直接 import，不需額外 request。
