@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { PERIOD_MAX } from '@/lib/filter-catalog';
-
 import {
 	buildScheduleCellSearchParams,
 	formatScheduleCellDialogTitle,
@@ -9,12 +7,12 @@ import {
 } from './schedule-cell-search';
 
 describe('buildScheduleCellSearchParams', () => {
-	it('依格子與學期建構第 N 節起查詢參數', () => {
+	it('依格子與學期建構單節 overlap 查詢參數', () => {
 		expect(buildScheduleCellSearchParams({ dayNum: 2, period: 3 }, 1142)).toEqual({
 			semester: [1142],
 			dayNum: [2],
 			periodFrom: 3,
-			periodTo: PERIOD_MAX,
+			periodTo: 3,
 		});
 	});
 
@@ -23,7 +21,7 @@ describe('buildScheduleCellSearchParams', () => {
 			semester: [1142],
 			dayNum: [1],
 			periodFrom: 1,
-			periodTo: PERIOD_MAX,
+			periodTo: 1,
 			courseName: '護理',
 		});
 	});
@@ -33,7 +31,7 @@ describe('buildScheduleCellSearchParams', () => {
 			semester: [1142],
 			dayNum: [1],
 			periodFrom: 1,
-			periodTo: PERIOD_MAX,
+			periodTo: 1,
 		});
 	});
 });
@@ -50,7 +48,7 @@ describe('serializeScheduleCellSearchFilterKey', () => {
 			semester: [1142],
 			dayNum: [2],
 			periodFrom: 3,
-			periodTo: PERIOD_MAX,
+			periodTo: 3,
 			limit: 20,
 			cursor: 99,
 		});
@@ -61,7 +59,7 @@ describe('serializeScheduleCellSearchFilterKey', () => {
 			semester: [1142],
 			dayNum: [2],
 			periodFrom: 3,
-			periodTo: PERIOD_MAX,
+			periodTo: 3,
 		});
 	});
 });

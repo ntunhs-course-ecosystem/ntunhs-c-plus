@@ -1,5 +1,4 @@
 import type { CourseSearchParams } from '@/lib/course-api';
-import { PERIOD_MAX } from '@/lib/filter-catalog';
 import { DRAFT_SCHEDULE_WEEKDAY_LABELS } from '@/lib/draft-schedule-layout';
 
 export type ScheduleCell = {
@@ -13,7 +12,7 @@ export type ScheduleCellSearchParams = Pick<
 	'semester' | 'dayNum' | 'periodFrom' | 'periodTo' | 'courseName' | 'limit' | 'cursor'
 >;
 
-/** ADR-0009 §2：第 N 節起至 PERIOD_MAX 的 overlap 查詢 */
+/** ADR-0009 §2：單節 overlap 查詢（periodFrom=periodTo=N） */
 export function buildScheduleCellSearchParams(
 	cell: ScheduleCell,
 	semester: number,
@@ -25,7 +24,7 @@ export function buildScheduleCellSearchParams(
 		semester: [semester],
 		dayNum: [cell.dayNum],
 		periodFrom: cell.period,
-		periodTo: PERIOD_MAX,
+		periodTo: cell.period,
 		...(trimmedName && trimmedName.length > 0 ? { courseName: trimmedName } : {}),
 	};
 }

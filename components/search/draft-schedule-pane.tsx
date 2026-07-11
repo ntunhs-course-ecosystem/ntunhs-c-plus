@@ -155,9 +155,7 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 											key={`${rowIndex}-${label}`}
 											role={cellsClickable ? 'button' : undefined}
 											tabIndex={cellsClickable ? 0 : undefined}
-											aria-label={
-												cellsClickable ? `查詢週${label}第 ${period} 節起的課程` : undefined
-											}
+											aria-label={cellsClickable ? `查詢週${label}第 ${period} 節的課程` : undefined}
 											className={cn(
 												DRAFT_SCHEDULE_CELL_CLASS,
 												'flex flex-col gap-1 rounded-md border border-dashed border-border bg-muted/20 p-1',

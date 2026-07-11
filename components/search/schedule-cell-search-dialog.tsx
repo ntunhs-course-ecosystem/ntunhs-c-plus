@@ -14,7 +14,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { Course } from '@/lib/course-api';
 import { useScheduleCellSearchInfiniteQuery } from '@/lib/course-queries';
-import { PERIOD_MAX } from '@/lib/filter-catalog';
 import {
 	buildScheduleCellSearchParams,
 	formatScheduleCellDialogTitle,
@@ -31,7 +30,7 @@ const DISABLED_CELL_SEARCH_PARAMS: ScheduleCellSearchParams = {
 	semester: [],
 	dayNum: [],
 	periodFrom: 1,
-	periodTo: PERIOD_MAX,
+	periodTo: 1,
 };
 
 type ScheduleCellSearchDialogProps = {

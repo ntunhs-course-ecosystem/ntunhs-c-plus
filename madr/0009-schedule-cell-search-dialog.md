@@ -2,7 +2,7 @@
 
 ## Title
 
-點擊 Draft Schedule 格子開啟獨立查詢 Dialog，顯示該時段起課程並可課名篩選
+點擊 Draft Schedule 格子開啟獨立查詢 Dialog，顯示該節次課程並可課名篩選
 
 ## Status
 
@@ -12,9 +12,9 @@ Accepted
 
 ADR-0006 已定預排課表 grid、chip 顯示與加入／移除流程；ADR-0004 定搜尋結果分頁；左欄 **Search Results** 篩選狀態同步 URL（ADR-0001）。
 
-使用者需從課表格子直接探索「該星期、該節次起」可選課程，而不改動主搜尋篩選或 URL。對話框內僅允許**課程名稱**進一步縮小結果；列表體驗與左欄一致（含 Add、衝堂確認、詳細資訊、載入更多）。
+使用者需從課表格子直接探索「該星期、該節次」可選課程，而不改動主搜尋篩選或 URL。對話框內僅允許**課程名稱**進一步縮小結果；列表體驗與左欄一致（含 Add、衝堂確認、詳細資訊、載入更多）。
 
-`/grill-with-docs` 對齊結論：Q1=C、Q2=A、Q3=節次下限語意、Q4=debounce + 關閉清空、Q5=抽出共用列表、Q6=沿用 ADR-0006 且加入成功關閉、Q7=學期未就緒禁用格子。
+`/grill-with-docs` 對齊結論：Q1=C、Q2=A、Q3=單節 overlap、Q4=debounce + 關閉清空、Q5=抽出共用列表、Q6=沿用 ADR-0006 且加入成功關閉、Q7=學期未就緒禁用格子。
 
 ## Decision
 
@@ -36,11 +36,11 @@ ADR-0006 已定預排課表 grid、chip 顯示與加入／移除流程；ADR-000
 | `semester` | 當前搜尋頁學期（`filters.semester`） |
 | `dayNum` | `2` |
 | `periodFrom` | `3`（被點擊節次） |
-| `periodTo` | `14`（`PERIOD_MAX`，Filter Catalog 上界） |
+| `periodTo` | `3`（與 `periodFrom` 相同） |
 
-**語意**：該星期上，與節次區間 **[period, 14]** 有 overlap 的所有課程（「第 N 節起」），**非**僅單節 `periodFrom=periodTo=N`。
+**語意**：該星期上，與**單節** `periodFrom=periodTo=N` 有 overlap 的課程（例：3–4 節課命中第 3 節格；6–9 節課不命中）。
 
-對齊 `course-crawler` ADR-0005 overlap；與 grid 顯示單格（`getCoursesForScheduleCell` 單節）語意**刻意不同** — 查詢範圍較寬，方便探索同日下午／晚間課程。
+對齊 `course-crawler` ADR-0005 overlap；與 grid 顯示單格（`getCoursesForScheduleCell`）語意**一致**。
 
 Dialog 內可選追加 `courseName`（見 §4）；其餘維度（系所、課別、年級等）**不提供**。
 
@@ -157,7 +157,7 @@ SearchPage
 
 ### 負面 / 取捨
 
-- 格子查詢範圍為「第 N 節起」至第 14 節，結果可能多於單格視覺範圍
+- 單節查詢不涵蓋「點第 3 節卻想找同日下午課」— 需改點其他格子或主搜尋
 - 加入成功即關閉，連續加同時段多門課需重複點格子
 - `CourseResultsList` 抽出為一次 refactor，觸及 `SearchResultsPane`
 - 學期未就緒時整表格子不可點，需視覺提示（muted／cursor）

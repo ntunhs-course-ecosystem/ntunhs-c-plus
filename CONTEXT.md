@@ -90,12 +90,12 @@ Next.js `output: 'export'` 建置產物，部署至 GitHub Pages。無 Node serv
 
 ## Schedule Cell Search（格子查詢）
 
-點擊預排課表格子開啟獨立查詢 Dialog，查詢該星期「第 N 節起」至第 14 節 overlap 的課程；與主搜尋 URL 篩選隔離。見 ADR-0009。
+點擊預排課表格子開啟獨立查詢 Dialog，查詢該星期該節次 overlap 的課程；與主搜尋 URL 篩選隔離。見 ADR-0009。
 
 | 術語 | 說明 |
 |------|------|
 | **Schedule Cell（課表格子）** | `dayNum`（1–7）× `period`（1–14）的單一時間格；整格可點，chip／✕ 不冒泡 |
-| **Schedule Cell Search（格子查詢）** | 依格子推導 `semester` + `dayNum` + `periodFrom={period}` + `periodTo=14` 的 API 查詢；可選 `courseName` |
+| **Schedule Cell Search（格子查詢）** | 依格子推導 `semester` + `dayNum` + `periodFrom={period}` + `periodTo={period}` 的 API 查詢；可選 `courseName` |
 | **Schedule Cell Search Dialog（格子查詢對話框）** | 標題 `{星期} · 第 {N} 節`；含課名 debounce 輸入與結果列表 |
 | **Cell Search Params（格子查詢參數）** | 獨立 `ScheduleCellSearchParams` 與 React Query key；**不進 URL** |
 | **Course Results List（課程結果列表）** | `SearchResultsPane` 與格子 Dialog 共用的卡片列表元件（含 Add、詳細資訊、載入更多） |
