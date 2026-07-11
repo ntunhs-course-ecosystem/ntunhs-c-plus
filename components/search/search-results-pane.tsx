@@ -1,11 +1,8 @@
 'use client';
 
-import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useRef } from 'react';
 
-import { ConflictConfirmDialog } from '@/components/search/conflict-confirm-dialog';
-import { CourseDetailDialog } from '@/components/search/course-detail-dialog';
-import { CourseResultCard } from '@/components/search/course-result-card';
-import { Button } from '@/components/ui/button';
+import { CourseResultsList } from '@/components/search/course-results-list';
 import type { Course } from '@/lib/course-api';
 import { formatLoadedCountSubtitle } from '@/lib/search-result-pagination';
 import { cn } from '@/lib/utils';
@@ -50,8 +47,6 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 		ref,
 	) {
 		const scrollContainerRef = useRef<HTMLDivElement>(null);
-		const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
-		const [pendingConflictCourse, setPendingConflictCourse] = useState<Course | null>(null);
 
 		useImperativeHandle(ref, () => ({
 			scrollToTop: () => {
@@ -61,29 +56,10 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 			},
 		}));
 
-		const handleAddCourse = useCallback(
-			(course: Course) => {
-				if (isInDraft(course.id)) {
-					return;
-				}
-
-				const conflicts = getConflictsWith(course);
-				if (conflicts.length > 0) {
-					setPendingConflictCourse(course);
-					return;
-				}
-
-				onAddCourse(course);
-			},
-			[getConflictsWith, isInDraft, onAddCourse],
-		);
-
 		const subtitle = formatLoadedCountSubtitle(courses.length, {
 			isInitialLoading,
 			hasNextPage,
 		});
-
-		const pendingConflicts = pendingConflictCourse ? getConflictsWith(pendingConflictCourse) : [];
 
 		return (
 			<section
@@ -103,90 +79,22 @@ export const SearchResultsPane = forwardRef<SearchResultsPaneHandle, SearchResul
 						ref={scrollContainerRef}
 						className="absolute inset-0 overflow-y-auto overscroll-y-contain p-4"
 					>
-						<div className="flex flex-col gap-3">
-							{isInitialError ? (
-								<p className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-									無法載入課程資料，請稍後再試。
-								</p>
-							) : null}
-
-							{!isInitialError && isInitialLoading ? (
-								Array.from({ length: 4 }, (_, index) => (
-									<div
-										key={index}
-										className="h-20 animate-pulse rounded-lg border border-border bg-muted/30"
-										aria-hidden
-									/>
-								))
-							) : null}
-
-							{!isInitialError && !isInitialLoading && courses.length === 0 ? (
-								<p className="py-8 text-center text-sm text-muted-foreground">沒有符合條件的課程</p>
-							) : null}
-
-							{!isInitialError && !isInitialLoading
-								? courses.map((course) => (
-										<CourseResultCard
-											key={course.id}
-											course={course}
-											isInDraft={isInDraft(course.id)}
-											hasProspectiveConflict={hasProspectiveConflict(course)}
-											onShowDetail={setSelectedCourse}
-											onAdd={handleAddCourse}
-										/>
-									))
-								: null}
-
-							{!isInitialError && !isInitialLoading && courses.length > 0 && hasNextPage ? (
-								<Button
-									type="button"
-									variant="outline"
-									className="w-full"
-									onClick={onLoadMore}
-									disabled={isFetchingNextPage}
-								>
-									{isFetchingNextPage ? '載入中…' : '載入更多'}
-								</Button>
-							) : null}
-
-							{isLoadMoreError ? (
-								<div className="space-y-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2">
-									<p className="text-sm text-destructive">無法載入更多課程，請稍後再試。</p>
-									<Button type="button" variant="destructive" size="sm" onClick={onRetryLoadMore}>
-										重試
-									</Button>
-								</div>
-							) : null}
-						</div>
+						<CourseResultsList
+							courses={courses}
+							isInitialLoading={isInitialLoading}
+							isInitialError={isInitialError}
+							hasNextPage={hasNextPage}
+							isFetchingNextPage={isFetchingNextPage}
+							isLoadMoreError={isLoadMoreError}
+							onLoadMore={onLoadMore}
+							onRetryLoadMore={onRetryLoadMore}
+							isInDraft={isInDraft}
+							hasProspectiveConflict={hasProspectiveConflict}
+							getConflictsWith={getConflictsWith}
+							onAddCourse={onAddCourse}
+						/>
 					</div>
 				</div>
-
-				<CourseDetailDialog
-					course={selectedCourse}
-					open={selectedCourse !== null}
-					onOpenChange={(open) => {
-						if (!open) {
-							setSelectedCourse(null);
-						}
-					}}
-				/>
-
-				<ConflictConfirmDialog
-					course={pendingConflictCourse}
-					conflicts={pendingConflicts}
-					open={pendingConflictCourse !== null}
-					onOpenChange={(open) => {
-						if (!open) {
-							setPendingConflictCourse(null);
-						}
-					}}
-					onConfirm={() => {
-						if (pendingConflictCourse) {
-							onAddCourse(pendingConflictCourse);
-						}
-						setPendingConflictCourse(null);
-					}}
-				/>
 			</section>
 		);
 	},
