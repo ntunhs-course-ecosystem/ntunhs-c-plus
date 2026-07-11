@@ -108,7 +108,7 @@ ADR-0002 已定 **Draft Class Schedule** 語意與 7×14 grid 骨架；ADR-0005 
 
 每門課依 `dayNum` + `startPeriod..endPeriod` **逐節次填入對應格子**（每節一格，非跨列合併 cell）。
 
-同一格子可有多門課（stack 垂直排列）；格子採 `min-h-20` **底線**，內容多時**隨 stack 撐高**（不 `overflow-hidden` 截斷）。
+同一格子可有多門課（stack 垂直排列）；格子採 `min-h-12` **底線**，內容多時**隨 stack 撐高**（不 `overflow-hidden` 截斷）。
 
 | 狀態 | 樣式 |
 |------|------|

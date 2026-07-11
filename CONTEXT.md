@@ -68,7 +68,7 @@ Next.js `output: 'export'` 建置產物，部署至 GitHub Pages。無 Node serv
 | 屬性 | 值 |
 |------|-----|
 | 節次 | **14** 節（與 Filter Catalog `periodFrom`/`periodTo` 一致） |
-| 格子高度 | 約 **3 行**課名（`min-h-20`） |
+| 格子高度 | 約 **2 行**課名（`min-h-12`） |
 | 捲動 | 課表本體**不捲動**；desktop 時 `SearchPage` 量測課表高度鎖定整列，Search Results 列表以 `absolute inset-0 overflow-y-auto` 獨立捲動（避免長列表撐高整頁） |
 
 共用常數見 `lib/draft-schedule-layout.ts`。

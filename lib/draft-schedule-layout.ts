@@ -22,4 +22,4 @@ export const DRAFT_SCHEDULE_PERIOD_TIME_LABELS = [
 ] as const;
 
 /** 每格約 3 行課名（~80px） */
-export const DRAFT_SCHEDULE_CELL_CLASS = 'min-h-20';
+export const DRAFT_SCHEDULE_CELL_CLASS = 'min-h-12';

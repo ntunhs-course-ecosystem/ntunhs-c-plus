@@ -62,7 +62,7 @@ ADR-0001 已定 CSR-first、篩選資料來源與 Semester Resolution；尚未�
 
 - **語意**：選課規劃草稿 — 使用者從搜尋結果加入課程，以週課表格檢視時間安排與衝突
 - **節次**：**14** 節（週一–週日 × 1–14），與 Filter Catalog 一致
-- **格子**：每格 `min-h-20`，約容納 **3 行**課名
+- **格子**：每格 `min-h-12`，約容納 **2 行**課名
 - **持久化（暫定）**：`localStorage`，依學期分 key；**之後可能改為帳號同步**，屬獨立決策，骨架不實作
 - **骨架**：右欄標題 + 空白 grid placeholder；常數集中於 `lib/draft-schedule-layout.ts`
 
