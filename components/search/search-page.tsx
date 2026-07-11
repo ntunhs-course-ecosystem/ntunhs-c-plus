@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { SiteHeader } from '@/components/layout/site-header';
 import { DraftSchedulePane } from '@/components/search/draft-schedule-pane';
 import { SearchBlock } from '@/components/search/search-block';
+import { ThirdPartyNoticeAlert } from '@/components/search/third-party-notice-alert';
 import { SearchResultsPane, type SearchResultsPaneHandle } from '@/components/search/search-results-pane';
 import { useDraftSchedule } from '@/hooks/use-draft-schedule';
 import { useDraftScheduleHeight } from '@/hooks/use-draft-schedule-height';
@@ -55,6 +56,7 @@ export function SearchPage() {
 		<div className="flex flex-col">
 			<SiteHeader />
 			<main className="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 md:gap-6 md:p-6">
+				<ThirdPartyNoticeAlert />
 				<SearchBlock
 					filters={filters}
 					semesters={facetsQuery.data?.semesters ?? []}
