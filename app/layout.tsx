@@ -19,8 +19,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: '北護課程搜尋 | NTUNHS C+',
-	description: '北護大學課程搜尋與預排課表',
+	metadataBase: new URL('https://ntunhs-course-ecosystem.github.io'),
+	title: '北護課程查詢 | 國北護課程查詢 - NTUNHS C+',
+	description:
+		'北護課程查詢、國北護課程查詢一站式工具。查詢國立臺北護理健康大學（國北護）學期課程、上課時間與教室，並支援預排課表與衝堂檢查。',
+	keywords: ['北護課程查詢', '國北護課程查詢', '國北護課程', '國立臺北護理健康大學', '北護大學', '選課', '課表'],
+	openGraph: {
+		title: '北護課程查詢 | 國北護課程查詢 - NTUNHS C+',
+		description:
+			'北護課程查詢、國北護課程查詢一站式工具。查詢國立臺北護理健康大學（國北護）學期課程、上課時間與教室，並支援預排課表與衝堂檢查。',
+		type: 'website',
+		locale: 'zh_TW',
+	},
+	verification: {
+		google: '2dteSCGh2nYyrnsfT-Lk64am2MaakNaSYGwBDpVbKgI',
+	},
 	icons: {
 		icon: withBasePath('/favicon.ico'),
 	},
