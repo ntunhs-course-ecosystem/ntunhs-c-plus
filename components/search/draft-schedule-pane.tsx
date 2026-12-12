@@ -2,6 +2,7 @@
 
 import { forwardRef } from 'react';
 
+import { PlusIcon } from '@/components/icons/plus-icon';
 import { Button } from '@/components/ui/button';
 import type { Course } from '@/lib/course-api';
 import {
@@ -147,6 +148,7 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 								{DRAFT_SCHEDULE_WEEKDAY_LABELS.map((label, dayIndex) => {
 									const dayNum = dayIndex + 1;
 									const cellCourses = getCoursesForScheduleCell(courses, dayNum, period);
+									const isEmptyCell = cellCourses.length === 0;
 
 									return (
 										<div
@@ -157,9 +159,10 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 											className={cn(
 												DRAFT_SCHEDULE_CELL_CLASS,
 												'flex flex-col gap-1 rounded-md border border-dashed border-border bg-muted/20 p-1',
-												cellCourses.length === 0 && 'items-center justify-center',
+												isEmptyCell && 'items-center justify-center',
+												cellsClickable && isEmptyCell && 'group relative',
 												cellsClickable
-													? 'cursor-pointer transition-colors hover:border-primary/40 hover:bg-muted/40'
+													? 'cursor-pointer transition-colors hover:border-primary/40 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40'
 													: 'opacity-60',
 											)}
 											onClick={
@@ -180,6 +183,14 @@ export const DraftSchedulePane = forwardRef<HTMLElement, DraftSchedulePaneProps>
 													: undefined
 											}
 										>
+											{cellsClickable && isEmptyCell ? (
+												<span
+													className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+													aria-hidden
+												>
+													<PlusIcon className="size-7 text-primary" />
+												</span>
+											) : null}
 											{cellCourses.map((course) => (
 												<DraftScheduleChip
 													key={`${course.id}-${period}`}

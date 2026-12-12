@@ -1,3 +1,4 @@
+import { PlusIcon } from '@/components/icons/plus-icon';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { Course } from '@/lib/course-api';
@@ -12,24 +13,6 @@ type CourseResultCardProps = {
 	onShowDetail: (course: Course) => void;
 	onAdd: (course: Course) => void;
 };
-
-function PlusIcon({ className }: { className?: string }) {
-	return (
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="2"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			className={className}
-			aria-hidden
-		>
-			<path d="M12 5v14M5 12h14" />
-		</svg>
-	);
-}
 
 function CheckIcon({ className }: { className?: string }) {
 	return (
