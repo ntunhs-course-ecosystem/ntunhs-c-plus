@@ -41,5 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# PR / QA 截圖與 Moli 產物（僅本地與 PR 內文，不進版控）
+# PR / QA 截圖與 Moli 產物（僅本地驗證，不進版控）
+/captures/
 /docs/pr-evidence/
